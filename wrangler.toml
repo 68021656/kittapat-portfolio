@@ -1,0 +1,19 @@
+name = "kittapat-portfolio"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "./public"
+
+# D1 database — create with: npx wrangler d1 create portfolio-db
+[[d1_databases]]
+binding = "DB"
+database_name = "portfolio-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# R2 bucket for profile photos, project images and certificate PDFs
+# create with: npx wrangler r2 bucket create portfolio-files
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "portfolio-files"
+
+# ADMIN_TOKEN is a secret — do NOT put it here.
+#   production: npx wrangler pages secret put ADMIN_TOKEN
+#   local dev : put  ADMIN_TOKEN=your-token  in a .dev.vars file

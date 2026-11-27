@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kittapat ICT Portfolio</title>
+<meta name="description" content="Kittapat Chittringarm — ICT student at Sripatum University: IT development, student leadership and emergency communications.">
+<link rel="canonical" href="https://kittapat.dev/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kittapat.dev/">
+<meta property="og:title" content="Kittapat Chittringarm — ICT Portfolio">
+<meta property="og:description" content="IT Development · Leadership · Emergency Communications">
+<meta name="theme-color" content="#059669">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={darkMode:'class',corePlugins:{preflight:true}};
+(function(){var r=document.documentElement,t=null;try{t=JSON.parse(localStorage.getItem('pf_theme_v2'))}catch(e){}
+t=t||'light';r.classList.toggle('dark',t==='dark');r.dataset.theme=t})();
+</script>
+<style>
+/* VOICE: a confident ICT student-engineer — technical, tidy, a little cinematic
+   IDEA: an amateur-radio operator's scope screen: grid, sweep, signal rings
+   PICTURE: radar scope with the profile photo at its centre (click to change)
+   COLOUR+TYPE: bright white + mint by default, emerald accent; optional night mode; Chakra Petch + IBM Plex Sans Thai
+   LAYOUT: sticky left sidebar (top bar on phones), hero scope, six full-width bands
+   Random picks: Accent = Emerald/Mint · Style = Cyber/Tech (bright variant by request) · Nav = Sticky Left Vertical Sidebar */
+:root{--bg:#fbfefc;--bg2:#f0faf5;--panel:#fff;--ink:#0a2e22;--mute:#4b6b60;--line:#d6eee3;--acc:#059669;--acc2:#10b981;--soft:#e7f8f0;--on:#fff;--glow:0 1px 2px rgba(6,78,59,.05),0 8px 24px rgba(6,78,59,.05);--grid:rgba(16,185,129,.05)}
+.dark{--bg:#020d09;--bg2:#05170f;--panel:#061a12;--ink:#dcf7ea;--mute:#8db4a4;--line:#103d2c;--acc:#34d399;--acc2:#6ee7b7;--soft:#07382a;--on:#02130c;--glow:0 0 28px rgba(52,211,153,.10);--grid:rgba(52,211,153,.055)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+@media(min-width:1024px){html{scroll-padding-top:24px}}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:16px/1.65 'IBM Plex Sans Thai',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.head{font-family:'Chakra Petch','IBM Plex Sans Thai',sans-serif;line-height:1.1;text-wrap:balance}
+.mute{color:var(--mute)}.acc{color:var(--acc)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--glow)}
+.band{padding:clamp(32px,5vw,72px) clamp(16px,4vw,56px);max-width:1240px;margin:0 auto}
+.sec-title{font-size:clamp(28px,3.6vw,40px);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:42px;padding:.5rem .95rem;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;transition:border-color .15s,color .15s,background .15s;white-space:nowrap;text-decoration:none}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn-pri{background:var(--acc);border-color:var(--acc);color:var(--on)}.btn-pri:hover{background:var(--acc2);color:var(--on)}
+.btn-del:hover{border-color:#f43f5e;color:#f43f5e}
+.btn.on{background:var(--soft);border-color:var(--acc);color:var(--acc)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.badge{display:inline-block;font-size:12px;line-height:1.6;padding:1px 10px;border-radius:999px;background:var(--soft);color:var(--acc);border:1px solid var(--line);white-space:nowrap}
+.badge.muted{background:transparent;color:var(--mute)}
+.chip{font-size:13px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg2)}
+.inp{width:100%;font:16px/1.5 inherit;font-family:inherit;padding:.6rem .75rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.inp:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px var(--soft)}
+.lab{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+.nav a{display:flex;align-items:center;gap:.7rem;padding:.6rem .85rem;border-radius:10px;color:var(--mute);text-decoration:none;font-size:15px;min-height:44px}
+.nav a:hover{color:var(--ink);background:var(--bg2)}
+.nav a.on{background:var(--soft);color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.mnav{overflow-x:auto;scrollbar-width:none;display:flex;gap:6px}.mnav::-webkit-scrollbar{display:none}
+.mnav a{flex:none;font-size:14px;padding:.45rem .8rem;border-radius:999px;border:1px solid var(--line);color:var(--mute);text-decoration:none}
+.mnav a.on{color:var(--acc);border-color:var(--acc);background:var(--soft)}
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--acc),var(--line))}
+.tl-dot{position:absolute;left:-34px;top:22px;width:20px;height:20px;border-radius:50%;border:3px solid var(--acc);background:var(--bg);box-shadow:0 0 0 4px var(--soft)}
+.thumb{aspect-ratio:16/9;background:var(--bg2);overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb img,.thumb svg{width:100%;height:100%;object-fit:cover;display:block}
+.scope{position:relative;aspect-ratio:1;width:100%;max-width:440px;margin-inline:auto}
+.scope>svg{position:absolute;inset:0;width:100%;height:100%}
+.photo{position:absolute;left:27%;top:27%;width:46%;height:46%;border-radius:50%;overflow:hidden;border:3px solid var(--acc);padding:0;cursor:pointer;background:var(--bg2);box-shadow:0 0 0 8px var(--soft),0 0 40px rgba(52,211,153,.25)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo span{position:absolute;inset:auto 0 0 0;background:rgba(2,13,9,.72);color:#dcf7ea;font-size:13px;padding:6px 0 10px;opacity:0;transition:opacity .2s}
+.photo:hover span,.photo:focus-visible span{opacity:1}
+.sweep{transform-origin:200px 200px;animation:spin 7s linear infinite}
+.ping{transform-origin:200px 200px;animation:ping 3.2s ease-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes ping{from{transform:scale(.48);opacity:.9}to{transform:scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sweep,.ping{animation:none}.ping{opacity:0}html{scroll-behavior:auto}}
+.stat b{display:block;font-family:'Chakra Petch',sans-serif;font-size:clamp(26px,3vw,34px);line-height:1.1;color:var(--acc)}
+.stat{font-size:13px;color:var(--mute)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,10,6,.6);backdrop-filter:blur(4px);display:none;place-items:center;padding:16px;z-index:70}
+.modal-bg.open{display:grid}
+.modal{max-height:min(88vh,900px);overflow:auto;width:min(660px,100%);padding:clamp(18px,3vw,28px)}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:80;display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100vw - 32px))}
+.toast{padding:.75rem 1rem;border-radius:12px;background:var(--panel);border:1px solid var(--acc);color:var(--ink);font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:tin .25s ease-out}
+.toast.err{border-color:#f43f5e}
+@keyframes tin{from{transform:translateY(8px);opacity:0}}
+.seg span{padding:2px 6px;border-radius:6px}.seg span.on{background:var(--acc);color:var(--on)}
+.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+a.link{color:var(--acc);text-decoration:none}a.link:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<!-- Top-right utilities -->
+<div class="fixed top-3 right-3 z-50 flex items-center gap-2">
+  <button id="lockBtn" class="btn hidden" type="button" data-act="login" data-i="admin">🔒 ผู้ดูแล</button>
+  <button id="themeBtn" class="btn" type="button" aria-label="Toggle theme">☾</button>
+  <button id="langBtn" class="btn seg head" type="button" aria-label="Switch language"><span data-l="th">TH</span>/<span data-l="en">EN</span></button>
+</div>
+
+<!-- Sidebar (desktop) -->
+<aside class="hidden lg:flex fixed inset-y-0 left-0 w-64 flex-col border-r z-40" style="border-color:var(--line);background:var(--panel)">
+  <div class="p-6 pb-4">
+    <div class="head text-[13px] acc">ICT · SPU</div>
+    <div id="sideName" class="head text-[19px] font-semibold mt-1"></div>
+  </div>
+  <nav class="nav px-3 flex flex-col gap-1" id="sideNav"></nav>
+  <div class="mt-auto p-5 text-[13px] mute" id="modeChip"></div>
+</aside>
+
+<!-- Top bar (mobile) -->
+<header class="lg:hidden sticky top-0 z-40 border-b" style="background:var(--panel);border-color:var(--line)">
+  <div class="h-[60px] flex items-center px-4 pr-48"><span id="topName" class="head font-semibold truncate"></span></div>
+  <nav class="mnav px-4 pb-3" id="mobNav"></nav>
+</header>
+
+<main class="lg:pl-64">
+
+<!-- 1 Personal -->
+<section id="about" class="band pt-[clamp(32px,7vw,96px)]">
+  <div class="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] gap-10 items-center">
+    <div>
+      <span class="badge" data-i="hero_chip"></span>
+      <h1 id="heroName" class="mt-4 font-bold" style="font-size:clamp(34px,5.2vw,54px)"></h1>
+      <p id="heroBio" class="mt-4 text-[17px] mute max-w-[62ch]"></p>
+      <dl id="heroInfo" class="mt-6 grid sm:grid-cols-3 gap-3"></dl>
+      <div class="mt-6 flex flex-wrap gap-2">
+        <button class="btn btn-pri" type="button" data-act="photo" data-i="change_photo"></button>
+        <button class="btn" type="button" data-act="edit-profile" data-i="edit_profile"></button>
+      </div>
+    </div>
+    <div class="scope" aria-label="Profile photo">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--soft)" stop-opacity=".9"/><stop offset="1" stop-color="var(--panel)" stop-opacity=".2"/></radialGradient>
+          <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--acc)" stop-opacity="0"/><stop offset="1" stop-color="var(--acc)" stop-opacity=".45"/></linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="192" fill="url(#rg)" stroke="var(--acc)" stroke-opacity=".55" stroke-width="2"/>
+        <g fill="none" stroke="var(--acc)" stroke-opacity=".28"><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="112"/></g>
+        <g stroke="var(--acc)" stroke-opacity=".22"><line x1="8" y1="200" x2="392" y2="200"/><line x1="200" y1="8" x2="200" y2="392"/></g>
+        <g id="ticks" stroke="var(--acc)" stroke-opacity=".55"></g>
+        <circle class="ping" cx="200" cy="200" r="190" fill="none" stroke="var(--acc)" stroke-width="2"/>
+        <g class="sweep"><path d="M200 200 L200 8 A192 192 0 0 1 335.8 64.2 Z" fill="url(#sw)"/></g>
+        <g fill="var(--acc2)"><circle cx="318" cy="128" r="5"/><circle cx="96" cy="292" r="4"/><circle cx="300" cy="318" r="3"/></g>
+      </svg>
+      <button class="photo" type="button" data-act="photo" aria-label="Change profile photo"><img id="photoImg" alt="Profile photo"><span class="text-center" data-i="change_photo_s"></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- 2 Education -->
+<section id="education" class="band">
+  <h2 class="sec-title" data-i="nav_edu"></h2>
+  <div id="eduCard" class="mt-6 grid gap-4"></div>
+</section>
+
+<!-- 3 Skills -->
+<section id="skills" class="band">
+  <h2 class="sec-title" data-i="nav_skills"></h2>
+  <div id="skillGrid" class="mt-6 grid sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+</section>
+
+<!-- 4 Experience -->
+<section id="experience" class="band">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <h2 class="sec-title" data-i="nav_exp"></h2>
+    <button class="btn btn-pri" type="button" data-act="add-exp" data-i="add_exp"></button>
+  </div>
+  <ol id="timeline" class="tl mt-8 flex flex-col gap-5 list-none p-0"></ol>
+</section>
+
+<!-- 5 Projects -->
+<section id="projects" class="band">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <h2 class="sec-title" data-i="nav_proj"></h2>
+    <button class="btn btn-pri" type="button" data-act="add-proj" data-i="add_proj"></button>
+  </div>
+  <div id="filters" class="mt-6 flex flex-wrap gap-2" role="group"></div>
+  <div id="projGrid" class="mt-6 grid sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+</section>
+
+<!-- 6 Training -->
+<section id="certs" class="band">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <h2 class="sec-title" data-i="nav_cert"></h2>
+    <button class="btn btn-pri" type="button" data-act="add-cert" data-i="add_cert"></button>
+  </div>
+  <div id="certList" class="mt-6 grid md:grid-cols-2 gap-4"></div>
+  <div id="learnBox" class="mt-4"></div>
+</section>
+
+<footer class="band pt-0">
+  <div class="panel p-6 flex flex-wrap gap-x-8 gap-y-3 items-center justify-between">
+    <div><div class="head font-semibold" data-i="contact"></div><div id="footContact" class="mute text-[15px] mt-1"></div></div>
+    <p class="mute text-[13px] m-0" data-i="sample_note"></p>
+  </div>
+</footer>
+</main>
+
+<div id="modalBg" class="modal-bg" role="dialog" aria-modal="true"><div id="modal" class="modal panel"></div></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const safeUrl=u=>/^(https?:\/\/|\/)/i.test(u||'')?u:'';
+const root=document.documentElement;
+
+const I18N={
+th:{nav_about:'ข้อมูลส่วนตัว',nav_edu:'ประวัติการศึกษา',nav_skills:'ทักษะ',nav_exp:'ตำแหน่งและประสบการณ์',nav_proj:'ผลงานด้านเทคโนโลยี',nav_cert:'การฝึกอบรม',
+hero_chip:'IT Development · Leadership · Emergency Communications',faculty:'คณะ',level:'ชั้นปี',hs:'ระดับมัธยมศึกษา',now:'ปัจจุบัน',type_lead:'ตำแหน่ง / บทบาท',type_work:'ประวัติการทำงาน',type_ops:'ภารกิจสื่อสารฉุกเฉิน',type_speak:'วิทยากร',comp:'ทักษะจากประสบการณ์ (Professional Competencies)',learn:'การพัฒนาทักษะเชิงปฏิบัติ',learn_note:'เป็นการเรียนรู้เชิงปฏิบัติ ไม่ใช่ใบรับรองอย่างเป็นทางการทั้งหมด',gpax:'เกรดเฉลี่ยสะสม (GPAX)',email:'อีเมล',phone:'เบอร์โทรศัพท์',notset:'ยังไม่ได้ระบุ',
+change_photo:'📷 เปลี่ยนรูปโปรไฟล์',change_photo_s:'เปลี่ยนรูป',edit_profile:'✏️ แก้ไขข้อมูลส่วนตัว',
+degree:'ระดับการศึกษา',major:'สาขาวิชา',uni:'มหาวิทยาลัย',years:'ปีการศึกษา',
+edit:'✏️ แก้ไข',del:'🗑️ ลบ',add_exp:'➕ เพิ่มประสบการณ์',add_proj:'➕ เพิ่มผลงานใหม่',img:'📷 ใส่/เปลี่ยนรูปภาพผลงาน',add_cert:'➕ เพิ่มใบรับรองใหม่',view_pdf:'📄 เปิดดู PDF',attach:'📎 แนบไฟล์ PDF',open_link:'ดูผลงาน',
+f_all:'ทั้งหมด',type_intern:'ฝึกงาน',type_part:'Part-time',type_act:'กิจกรรม',sample:'ตัวอย่าง',
+sample_note:'รายการที่มีป้าย “ตัวอย่าง” เป็นข้อมูลสาธิต — กดแก้ไขเพื่อใส่ข้อมูลจริง',
+empty_proj:'ยังไม่มีผลงานในหมวดนี้',empty_cert:'ยังไม่มีใบรับรอง กด “เพิ่มใบรับรองใหม่” เพื่อเริ่มต้น',empty_exp:'ยังไม่มีประสบการณ์',no_pdf:'ยังไม่ได้แนบไฟล์',
+save:'บันทึก',cancel:'ยกเลิก',confirm_del:'ยืนยันการลบรายการนี้? ไม่สามารถย้อนกลับได้',yes_del:'ลบรายการ',
+t_img_ok:'อัปโหลดรูปภาพสำเร็จ',t_pdf_ok:'แนบไฟล์ PDF สำเร็จ',t_saved:'บันทึกเรียบร้อย',t_deleted:'ลบเรียบร้อย',t_bad_img:'กรุณาเลือกไฟล์รูปภาพ (PNG, JPG, WebP)',t_bad_pdf:'กรุณาเลือกไฟล์ PDF',t_big:'ไฟล์ใหญ่เกิน 10 MB',t_quota:'พื้นที่จัดเก็บในเบราว์เซอร์เต็ม',t_err:'เกิดข้อผิดพลาด',t_session:'เบราว์เซอร์นี้เก็บไฟล์ถาวรไม่ได้ ไฟล์จะหายเมื่อรีเฟรช',t_login_ok:'เข้าสู่ระบบผู้ดูแลแล้ว',t_login_bad:'โทเคนไม่ถูกต้อง',
+mode_local:'โหมดออฟไลน์ · ข้อมูลบันทึกในเบราว์เซอร์นี้',mode_api:'เชื่อมต่อ Cloudflare D1 + R2 แล้ว',admin:'🔒 ผู้ดูแล',login:'เข้าสู่ระบบผู้ดูแล',contact:'ติดต่อ',
+f_title:'ชื่อผลงาน',f_cat:'ประเภทผลงาน',f_desc:'รายละเอียด',f_tech:'เทคโนโลยีที่ใช้ (คั่นด้วย ,)',f_link:'ลิงก์ผลงาน (https://…)',f_image:'รูปภาพผลงาน',f_role:'ตำแหน่ง',f_org:'บริษัท / หน่วยงาน',f_period:'ช่วงเวลา',f_type:'ประเภท',f_ctitle:'ชื่อหลักสูตร / ใบรับรอง',f_issuer:'ผู้จัด / ผู้ออกใบรับรอง',f_date:'ช่วงเวลา / วันที่ได้รับ',f_pdf:'ไฟล์ PDF ใบรับรอง',f_items:'รายการทักษะ (คั่นด้วย ,)',
+new_proj:'เพิ่มผลงานใหม่',edit_proj:'แก้ไขผลงาน',new_cert:'เพิ่มใบรับรองใหม่',edit_cert:'แก้ไขใบรับรอง',new_exp:'เพิ่มประสบการณ์',edit_exp:'แก้ไขประสบการณ์',edit_skill:'แก้ไขทักษะ',projects_n:'ผลงาน',certs_n:'ใบรับรอง'},
+en:{nav_about:'About Me',nav_edu:'Education',nav_skills:'Skills',nav_exp:'Leadership & Experience',nav_proj:'Technical Projects',nav_cert:'Training & Certifications',
+hero_chip:'IT Development · Leadership · Emergency Communications',faculty:'Faculty',level:'Year',hs:'Secondary education',now:'Current',type_lead:'Position / role',type_work:'Work',type_ops:'Emergency comms operation',type_speak:'Speaker',comp:'Professional Competencies',learn:'Hands-on skill development',learn_note:'Practical learning — not all are formal certificates',gpax:'GPAX',email:'Email',phone:'Phone',notset:'Not set',
+change_photo:'📷 Change profile photo',change_photo_s:'Change photo',edit_profile:'✏️ Edit details',
+degree:'Degree',major:'Major',uni:'University',years:'Academic years',
+edit:'✏️ Edit',del:'🗑️ Delete',add_exp:'➕ Add experience',add_proj:'➕ Add project',img:'📷 Add/change image',add_cert:'➕ Add certificate',view_pdf:'📄 View PDF',attach:'📎 Attach PDF',open_link:'View project',
+f_all:'All',type_intern:'Internship',type_part:'Part-time',type_act:'Activity',sample:'Sample',
+sample_note:'Items tagged “Sample” are demo content — edit them to add your real details.',
+empty_proj:'No projects in this category yet',empty_cert:'No certificates yet. Use “Add certificate” to start.',empty_exp:'No experience yet',no_pdf:'No file attached',
+save:'Save',cancel:'Cancel',confirm_del:'Delete this item? This cannot be undone.',yes_del:'Delete',
+t_img_ok:'Image uploaded',t_pdf_ok:'PDF attached',t_saved:'Saved',t_deleted:'Deleted',t_bad_img:'Please choose an image (PNG, JPG, WebP)',t_bad_pdf:'Please choose a PDF file',t_big:'File is larger than 10 MB',t_quota:'Browser storage is full',t_err:'Something went wrong',t_session:'This browser can’t keep files; they will vanish on reload',t_login_ok:'Signed in as admin',t_login_bad:'Invalid token',
+mode_local:'Offline mode · saved in this browser',mode_api:'Connected to Cloudflare D1 + R2',admin:'🔒 Admin',login:'Admin sign-in',contact:'Contact',
+f_title:'Project name',f_cat:'Category',f_desc:'Description',f_tech:'Tech stack (comma separated)',f_link:'Project link (https://…)',f_image:'Project image',f_role:'Position',f_org:'Company / organisation',f_period:'Period',f_type:'Type',f_ctitle:'Course / certificate name',f_issuer:'Issuer',f_date:'Valid period / date',f_pdf:'Certificate PDF',f_items:'Skills (comma separated)',
+new_proj:'New project',edit_proj:'Edit project',new_cert:'New certificate',edit_cert:'Edit certificate',new_exp:'New experience',edit_exp:'Edit experience',edit_skill:'Edit skills',projects_n:'Projects',certs_n:'Certificates'}};
+let lang=LS.get('pf_lang','th');
+const t=k=>I18N[lang][k]??I18N.th[k]??k;
+
+const DEFAULTS={
+profile:{name_th:'นายกฤตพรรธ จิตตรีงาม',name_en:'Mr. Kittapat Chittringarm',
+bio_th:'นักศึกษาชั้นปีที่ 2 สาขาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT) มหาวิทยาลัยศรีปทุม และประธานชมรมวิทยุสมัครเล่น มีประสบการณ์ด้านการพัฒนาระบบสารสนเทศ การบริหารองค์กรนักศึกษา และการสนับสนุนการสื่อสารในภารกิจฉุกเฉินร่วมกับหน่วยงานภาครัฐ',
+bio_en:'Second-year ICT student at Sripatum University and President of the SPU Amateur Radio & Digital Communications Club, with hands-on experience in IT development, student leadership and emergency communications support alongside government agencies.',
+gpax:'3.86',email:'kittapat.chi@spumail.net',phone:'',photo:'',degree_th:'ปริญญาตรี',degree_en:"Bachelor's degree",
+faculty_th:'คณะเทคโนโลยีสารสนเทศ',faculty_en:'Faculty of Information Technology',level:'2',
+major_th:'เทคโนโลยีสารสนเทศและการสื่อสาร (ICT)',major_en:'Information and Communication Technology (ICT)',uni_th:'มหาวิทยาลัยศรีปทุม',uni_en:'Sripatum University',years:'',
+hs_th:'โรงเรียนดอนเมืองทหารอากาศบำรุง',hs_en:'Don Mueang Air Force Bumrung School'},
+skills:[{id:'sk1',cat:'Programming Languages',items:'Python, SQL',sample:0},
+{id:'sk2',cat:'Frontend',items:'HTML5, CSS3, Tailwind CSS, JavaScript',sample:1},
+{id:'sk3',cat:'Backend & Database',items:'Python, SQLite, การออกแบบและจัดการฐานข้อมูล',sample:0},
+{id:'sk4',cat:'Tools',items:'Git & GitHub, VS Code, Cloudflare Pages / D1 / R2',sample:1},
+{id:'sk5',cat:'Professional Competencies',items:'Leadership — การบริหารชมรมและทีมงาน, Coordination — การประสานงานหน่วยงานและองค์กร, Radio Communication — การปฏิบัติงานข่ายวิทยุ VHF, Emergency Operations — การสื่อสารสนับสนุนภารกิจฉุกเฉิน, IT Development — การพัฒนาระบบสารสนเทศ, Database — การออกแบบและจัดการฐานข้อมูล, Public Speaking — การบรรยายและถ่ายทอดความรู้, Project Management — การวางแผนและดำเนินโครงการ',sample:0},
+{id:'sk6',cat:'Practical Learning',items:'การบริหารจัดการกิจกรรมและการทำงานเป็นทีม, การประสานงานระหว่างหน่วยงานและองค์กรภายนอก, การปฏิบัติงานวิทยุสมัครเล่น, การสื่อสารผ่านข่ายวิทยุ VHF, ระบบสื่อสารดิจิทัลและ Push-to-Talk over Cellular (PoC), ระบบสื่อสาร APRS, สายอากาศวิทยุสมัครเล่น, การพัฒนาระบบสารสนเทศและฐานข้อมูล, ระบบสื่อสารผ่านเครือข่าย, ระบบสนับสนุนการสื่อสารฉุกเฉิน',sample:0}],
+experiences:[
+{id:'ex0a',role:'พนักงานวิทยุอาสา',org:'กองสื่อสารและโทรคมนาคม สำนักงานปลัดกระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม',period:'ธ.ค. 2025 – ก.พ. 2026 (3 เดือน)',type:'work',descr:'',sample:0},
+{id:'ex0b',role:'RADO COMU',org:'หน่วยบริการเทคโนโลยีสารสนเทศและการสื่อสารในสถานการณ์ฉุกเฉิน มหาวิทยาลัยธรรมศาสตร์',period:'มี.ค. 2025 – พ.ค. 2025 (3 เดือน)',type:'work',descr:'',sample:0},
+{id:'ex1',role:'ประธานชมรมวิทยุสมัครเล่น มหาวิทยาลัยศรีปทุม (President — SPU Amateur Radio & Digital Communications Club)',org:'สังกัดองค์การบริหารนักศึกษา มหาวิทยาลัยศรีปทุม',period:'ปัจจุบัน',type:'lead',descr:'บริหารงานชมรม วางแผนกิจกรรม กำหนดทิศทางการดำเนินงาน ประสานงานกับอาจารย์ที่ปรึกษา หน่วยงานภายใน และองค์กรวิทยุสมัครเล่นภายนอก',sample:0},
+{id:'ex2',role:'พนักงานวิทยุข่าย (Radio Network Operator)',org:'ข่ายวิทยุสื่อสาร',period:'',type:'lead',descr:'ปฏิบัติงานด้านการติดต่อสื่อสารผ่านข่ายวิทยุ สนับสนุนการประสานงานและการส่งต่อข้อมูลข่าวสารตามภารกิจที่ได้รับมอบหมาย',sample:0},
+{id:'ex3',role:'ผู้สนับสนุนงานด้านการสื่อสารและกิจการนักศึกษา',org:'กลุ่มงานกิจการนักศึกษา มหาวิทยาลัยศรีปทุม',period:'',type:'lead',descr:'นำความรู้ด้านวิทยุสื่อสารและเทคโนโลยีดิจิทัลมาสนับสนุนการประสานงานกิจกรรมและการสื่อสารเพื่อความปลอดภัย',sample:0},
+{id:'ex4',role:'การฝึกซ้อมแผนเผชิญเหตุ Tabletop Exercise (TTX)',org:'สำนักงาน กสทช. เขต 11 · กรมป้องกันและบรรเทาสาธารณภัย จังหวัดปทุมธานี',period:'',type:'ops',descr:'มีส่วนร่วมในการฝึกซ้อมด้านการประสานงานและการสื่อสารในสถานการณ์ฉุกเฉินร่วมกับหน่วยงานภาครัฐ',sample:0},
+{id:'ex5',role:'ภารกิจสนับสนุนการสื่อสารในกิจกรรมระดมกำลัง',org:'พื้นที่กรุงเทพมหานคร',period:'2568',type:'ops',descr:'ร่วมสนับสนุนภารกิจด้านการสื่อสารและการประสานงาน',sample:0},
+{id:'ex6',role:'ภารกิจเหตุอาคารสำนักงานการตรวจเงินแผ่นดินถล่ม',org:'สนับสนุนการสื่อสารภาคสนาม',period:'',type:'ops',descr:'มีส่วนร่วมในภารกิจสนับสนุนการสื่อสาร เพื่อสนับสนุนการประสานงานภาคสนาม',sample:0},
+{id:'ex7',role:'การปฏิบัติงานสถานีควบคุมข่ายวิทยุสมัครเล่น',org:'VRA · สถานีควบคุมข่าย HS1AB',period:'',type:'ops',descr:'สนับสนุนการปฏิบัติงานข่ายวิทยุของ VRA มีประสบการณ์เกี่ยวข้องกับสถานีควบคุมข่าย HS1AB และสนับสนุนภารกิจการสื่อสารบริเวณสนามหลวง',sample:0},
+{id:'ex8',role:'วิทยากรถ่ายทอดความรู้ด้านเทคโนโลยีและกิจการวิทยุสมัครเล่น',org:'โรงเรียนดอนเมืองทหารอากาศบำรุง · โรงเรียนเทพศิรินทร์ นนทบุรี · มหาวิทยาลัยธรรมศาสตร์ ศูนย์รังสิต · โรงเรียนฤทธิยะวรรณาลัย · โรงเรียนรัตนโกสินทร์สมโภช',period:'',type:'speak',descr:'ร่วมบรรยายและถ่ายทอดความรู้ด้านเทคโนโลยีและวิทยุสมัครเล่นในสถานศึกษา 5 แห่ง',sample:0}],
+projects:[
+{id:'pr1',title:'ระบบรับและจัดเก็บข้อมูล APRS',category:'Backend',descr:'พัฒนาระบบรับข้อมูล APRS และจัดเก็บลงฐานข้อมูลเพื่อนำไปใช้งานต่อ',tech:'Python, SQLite, APRS',image:'',link:'',sample:0},
+{id:'pr2',title:'สายอากาศ Yagi 5 Elements ย่าน 145 MHz',category:'RF & Hardware',descr:'ออกแบบและทดลองสายอากาศ Yagi 5 อิลิเมนต์สำหรับย่านความถี่ 145 MHz',tech:'VHF, Antenna Design',image:'',link:'',sample:0},
+{id:'pr3',title:'ระบบสนับสนุนการสื่อสารฉุกเฉินภายในมหาวิทยาลัย',category:'Full-Stack',descr:'พัฒนาระบบช่วยสนับสนุนการประสานงานและการสื่อสารในสถานการณ์ฉุกเฉินภายในมหาวิทยาลัย',tech:'Information System, Database',image:'',link:'',sample:0},
+{id:'pr4',title:'ระบบฐานข้อมูลและสารสนเทศชมรมวิทยุสมัครเล่น',category:'Full-Stack',descr:'พัฒนาระบบฐานข้อมูลและระบบสารสนเทศสำหรับงานของชมรมวิทยุสมัครเล่น',tech:'Database, Information System',image:'',link:'',sample:0},
+{id:'pr5',title:'ระบบฝึกเรียนรู้รหัสมอร์ส (Morse Code Training)',category:'Frontend',descr:'ระบบช่วยฝึกการรับ–ส่งรหัสมอร์สสำหรับผู้เริ่มต้น',tech:'Morse Code',image:'',link:'',sample:0},
+{id:'pr6',title:'ศึกษาและทดลองระบบสื่อสาร VHF และ PoC',category:'RF & Hardware',descr:'ศึกษาและทดลองการสื่อสารผ่านข่ายวิทยุ VHF และ Push-to-Talk over Cellular',tech:'VHF, PoC',image:'',link:'',sample:0},
+{id:'pr7',title:'เว็บไซต์พอร์ตโฟลิโอส่วนตัว',category:'Full-Stack',descr:'Single-page portfolio สองภาษา พร้อมระบบจัดการผลงานและใบรับรอง รันบน Cloudflare Pages, D1 และ R2',tech:'HTML5, Tailwind CSS, Vanilla JS, Cloudflare D1, R2',image:'',link:'',sample:0}],
+certificates:[{id:'ce1',title:'ฝึกอบรมพนักงานเจ้าหน้าที่ส่งเสริมความประพฤตินักเรียนและนักศึกษา กระทรวงศึกษาธิการ',issuer:'สำนักงานปลัดกระทรวงศึกษาธิการ',issued:'มี.ค. 2025 – ปัจจุบัน',pdf:'',pdf_name:''},
+{id:'ce2',title:'ประกาศนียบัตรพนักงานวิทยุสมัครเล่นขั้นต้น',issuer:'คณะกรรมการกิจการกระจายเสียง กิจการโทรทัศน์ และกิจการโทรคมนาคมแห่งชาติ (กสทช.)',issued:'พ.ย. 2024 – ปัจจุบัน',pdf:'',pdf_name:''}]};
+const COLS=['skills','experiences','projects','certificates'];
+let S=JSON.parse(JSON.stringify(DEFAULTS));
+let filter='all';
+
+/* ---------- toast & modal ---------- */
+function toast(msg,kind){const d=document.createElement('div');d.className='toast'+(kind==='err'?' err':'');d.textContent=(kind==='err'?'⚠️ ':'✅ ')+msg;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),3400)}
+let onCancel=null;
+function openModal(html){$('#modal').innerHTML=html;$('#modalBg').classList.add('open');const f=$('#modal').querySelector('input,textarea,select,button');f&&f.focus()}
+function closeModal(){$('#modalBg').classList.remove('open');$('#modal').innerHTML='';onCancel=null}
+$('#modalBg').addEventListener('mousedown',e=>{if(e.target.id==='modalBg'&&onCancel)onCancel()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&onCancel)onCancel()});
+function form(title,fields,data={}){return new Promise(res=>{
+  const body=fields.map(f=>{const id='f_'+f.k,v=esc(data[f.k]??''),req=f.req?' required':'';let inp;
+    if(f.type==='textarea')inp=`<textarea id="${id}" rows="${f.rows||4}" class="inp"${req}>${v}</textarea>`;
+    else if(f.type==='select')inp=`<select id="${id}" class="inp">${f.opts.map(o=>`<option value="${esc(o[0])}"${String(data[f.k]??'')===o[0]?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
+    else if(f.type==='file')inp=`<input id="${id}" type="file" accept="${f.accept}" class="inp">`;
+    else inp=`<input id="${id}" type="${f.type||'text'}" value="${v}" class="inp"${req}>`;
+    return `<div class="${f.half?'':'sm:col-span-2'}"><label for="${id}" class="lab">${esc(f.label)}</label>${inp}${f.hint?`<p class="hint">${esc(f.hint)}</p>`:''}</div>`}).join('');
+  openModal(`<form id="mform" class="grid sm:grid-cols-2 gap-4"><h2 class="sm:col-span-2 text-[24px] font-bold m-0">${esc(title)}</h2>${body}
+  <div class="sm:col-span-2 flex justify-end gap-2 pt-2"><button type="button" class="btn" data-cancel>${t('cancel')}</button><button class="btn btn-pri" type="submit">${t('save')}</button></div></form>`);
+  const fm=$('#mform');onCancel=()=>{closeModal();res(null)};
+  fm.querySelector('[data-cancel]').onclick=onCancel;
+  fm.onsubmit=e=>{e.preventDefault();const o={};for(const f of fields){const el=fm.querySelector('#f_'+f.k);o[f.k]=f.type==='file'?(el.files[0]||null):el.value.trim()}closeModal();res(o)};
+})}
+function ask(msg){return new Promise(res=>{openModal(`<p class="text-[17px] m-0">${esc(msg)}</p><div class="flex justify-end gap-2 mt-6"><button class="btn" type="button" id="aNo">${t('cancel')}</button><button class="btn btn-pri" type="button" id="aYes" style="background:#e11d48;border-color:#e11d48;color:#fff">${t('yes_del')}</button></div>`);
+  onCancel=()=>{closeModal();res(false)};$('#aNo').onclick=onCancel;$('#aYes').onclick=()=>{closeModal();res(true)}})}
+
+/* ---------- file storage (IndexedDB in offline mode) ---------- */
+const IDB={p:null,open(){return this.p||(this.p=new Promise((ok,no)=>{const r=indexedDB.open('pf_files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
+  async q(mode,fn){const db=await this.open();return new Promise((ok,no)=>{const x=fn(db.transaction('f',mode).objectStore('f'));x.onsuccess=()=>ok(x.result);x.onerror=()=>no(x.error)})},
+  put(k,v){return this.q('readwrite',s=>s.put(v,k))},get(k){return this.q('readonly',s=>s.get(k))},del(k){return this.q('readwrite',s=>s.delete(k))}};
+const URLS={};
+const src=u=>!u?'':u.startsWith('idb:')?(URLS[u]||''):u;
+async function warm(){const ks=[S.profile.photo,...S.projects.map(p=>p.image),...S.certificates.map(c=>c.pdf)].filter(u=>u&&u.startsWith('idb:')&&!URLS[u]);
+  for(const k of ks){try{const b=await IDB.get(k.slice(4));if(b)URLS[k]=URL.createObjectURL(b)}catch(e){}}}
+async function dropFile(u){if(Store.mode!=='local'||!u||!u.startsWith('idb:'))return;try{await IDB.del(u.slice(4))}catch(e){}if(URLS[u]){URL.revokeObjectURL(URLS[u]);delete URLS[u]}}
+function shrink(file,max=1200){return new Promise(res=>{if(file.type==='image/gif')return res(file);const img=new Image(),u=URL.createObjectURL(file);
+  img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b?new File([b],'image.jpg',{type:'image/jpeg'}):file),'image/jpeg',.86)};
+  img.onerror=()=>{URL.revokeObjectURL(u);res(file)};img.src=u})}
+function check(file,kind){if(!file)return false;
+  if(kind==='pdf'&&file.type!=='application/pdf'){toast(t('t_bad_pdf'),'err');return false}
+  if(kind==='img'&&!/^image\/(png|jpeg|webp|gif)$/.test(file.type)){toast(t('t_bad_img'),'err');return false}
+  if(file.size>10*1024*1024){toast(t('t_big'),'err');return false}return true}
+function pick(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=()=>res(i.files[0]||null);i.click()})}
+
+/* ---------- data store: Cloudflare API if available, else browser ---------- */
+const Store={mode:'local',token:LS.get('pf_token',''),
+  async init(){try{const r=await fetch('/api/health',{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.ok===true)this.mode='api'}}catch(e){}},
+  async api(path,opt={}){const h={};if(this.token)h.Authorization='Bearer '+this.token;let body=opt.body;if(opt.json){h['Content-Type']='application/json';body=JSON.stringify(opt.json)}
+    const r=await fetch('/api/'+path,{method:opt.method||'GET',headers:h,body});if(r.status===401){login();throw new Error('auth')}
+    if(!r.ok){let m=r.status;try{m=(await r.json()).error||m}catch(e){}throw new Error(m)}return r.json()},
+  async load(){if(this.mode==='api'){const d=await this.api('all');S={profile:{...DEFAULTS.profile,...(d.profile||{})}};COLS.forEach(c=>S[c]=d[c]||[]);return}
+    const d=LS.get('pf_data_v2',null);if(d){S={...S,...d,profile:{...DEFAULTS.profile,...(d.profile||{})}}}},
+  persist(){if(this.mode==='local'&&!LS.set('pf_data_v2',S))toast(t('t_quota'),'err')},
+  async saveProfile(p){if(this.mode==='api')await this.api('profile',{method:'PUT',json:p});S.profile={...S.profile,...p};this.persist()},
+  async save(col,item){const exists=!!item.id&&S[col].some(x=>x.id===item.id);
+    if(this.mode==='api'){if(exists)await this.api(col+'/'+encodeURIComponent(item.id),{method:'PUT',json:item});else item.id=(await this.api(col,{method:'POST',json:item})).id}
+    else if(!item.id)item.id=uid();
+    S[col]=exists?S[col].map(x=>x.id===item.id?item:x):[...S[col],item];this.persist()},
+  async del(col,id){const it=S[col].find(x=>x.id===id);if(this.mode==='api')await this.api(col+'/'+encodeURIComponent(id),{method:'DELETE'});else if(it){await dropFile(it.image);await dropFile(it.pdf)}
+    S[col]=S[col].filter(x=>x.id!==id);this.persist()},
+  async upload(file,kind){if(kind==='img')file=await shrink(file);
+    if(this.mode==='api'){const fd=new FormData();fd.append('file',file);fd.append('kind',kind);return (await this.api('upload',{method:'POST',body:fd})).url}
+    const k='idb:'+uid();try{await IDB.put(k.slice(4),file);URLS[k]=URL.createObjectURL(file);return k}catch(e){toast(t('t_session'),'err');return URL.createObjectURL(file)}}};
+async function login(){const v=await form(t('login'),[{k:'token',label:'ADMIN_TOKEN',type:'password',req:true}]);if(!v)return;
+  try{const r=await fetch('/api/login',{method:'POST',headers:{Authorization:'Bearer '+v.token}});if(!r.ok)throw 0;Store.token=v.token;LS.set('pf_token',v.token);toast(t('t_login_ok'))}catch(e){toast(t('t_login_bad'),'err')}}
+
+/* ---------- rendering ---------- */
+const NAV=[['about','👤','nav_about'],['education','🎓','nav_edu'],['skills','🛠️','nav_skills'],['experience','💼','nav_exp'],['projects','📁','nav_proj'],['certs','💻','nav_cert']];
+const L=(o,k)=>(lang==='en'?o[k+'_en']:o[k+'_th'])||o[k+'_th']||o[k+'_en']||'';
+const avatar='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#e7f8f0"/><circle cx="100" cy="80" r="36" fill="#10b981"/><path d="M34 196c6-44 34-66 66-66s60 22 66 66z" fill="#10b981"/></svg>');
+const chips=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('');
+const sampleTag=o=>Number(o.sample)?` <span class="badge muted">${t('sample')}</span>`:'';
+const ph=cat=>{const glyph=cat==='RF & Hardware'?'((•))':'</>';
+  return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="var(--soft)"/><g stroke="var(--acc)" stroke-opacity=".14">${Array.from({length:12},(_,i)=>`<line x1="${i*28}" y1="0" x2="${i*28}" y2="180"/>`).join('')}${Array.from({length:7},(_,i)=>`<line x1="0" y1="${i*28}" x2="320" y2="${i*28}"/>`).join('')}</g><path d="M0 128 Q40 78 80 118 T160 108 T240 98 T320 78" fill="none" stroke="var(--acc2)" stroke-width="3"/><text x="160" y="76" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-size="32" font-weight="700" fill="var(--acc)">${esc(glyph)}</text></svg>`};
+
+function renderStatic(){root.lang=lang;document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
+  document.querySelectorAll('#langBtn [data-l]').forEach(s=>s.classList.toggle('on',s.dataset.l===lang));
+  const links=NAV.map(([id,ic,k])=>`<a href="#${id}" data-nav="${id}"><span aria-hidden="true">${ic}</span>${esc(t(k))}</a>`).join('');
+  $('#sideNav').innerHTML=links;$('#mobNav').innerHTML=links;
+  $('#modeChip').textContent=t(Store.mode==='api'?'mode_api':'mode_local');
+  $('#lockBtn').classList.toggle('hidden',Store.mode!=='api');
+  $('#themeBtn').textContent=root.classList.contains('dark')?'☀︎':'☾';}
+function renderProfile(){const p=S.profile,name=L(p,'name'),ns=`<span class="mute">${t('notset')}</span>`;
+  $('#heroName').textContent=name;$('#sideName').textContent=name;$('#topName').textContent=name;$('#heroBio').textContent=L(p,'bio');
+  $('#photoImg').src=src(p.photo)||avatar;
+  const cell=(k,v)=>`<div class="panel p-4"><dt class="text-[13px] mute">${t(k)}</dt><dd class="m-0 mt-1 font-medium break-words">${v}</dd></div>`;
+  $('#heroInfo').innerHTML=cell('gpax',p.gpax?`<span class="head text-[22px] acc">${esc(p.gpax)}</span>`:ns)+
+    cell('email',p.email?`<a class="link" href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:ns)+
+    cell('phone',p.phone?`<a class="link" href="tel:${esc(p.phone.replace(/[^\d+]/g,''))}">${esc(p.phone)}</a>`:ns);
+  const row=(k,v)=>v?`<p class="m-0"><span class="mute">${t(k)}:</span> ${esc(v)}</p>`:'';
+  $('#eduCard').innerHTML=`<article class="panel p-6 sm:p-8 grid sm:grid-cols-[minmax(0,1fr)_auto] gap-6 items-center"><div class="flex gap-5 items-start"><div class="text-[34px] leading-none" aria-hidden="true">🎓</div><div>
+    <div class="flex flex-wrap gap-2 items-center"><span class="badge">${t('now')}</span><span class="text-[13px] mute">${esc(L(p,'degree'))}</span></div>
+    <h3 class="text-[24px] font-bold m-0 mt-2">${esc(L(p,'uni'))}</h3>
+    <div class="mt-2">${row('faculty',L(p,'faculty'))}${row('major',L(p,'major'))}${row('level',p.level)}${row('years',p.years)}</div></div></div>
+    <div class="stat sm:text-right sm:border-l sm:pl-8" style="border-color:var(--line)"><b>${p.gpax?esc(p.gpax):'—'}</b>${t('gpax')}
+    <div class="mt-3"><button class="btn" type="button" data-act="edit-profile">${t('edit')}</button></div></div></article>
+    ${L(p,'hs')?`<article class="panel p-6 flex gap-5 items-start"><div class="text-[28px] leading-none" aria-hidden="true">🏫</div><div><div class="text-[13px] mute">${t('hs')}</div><h3 class="text-[20px] font-semibold m-0 mt-1">${esc(L(p,'hs'))}</h3></div></article>`:''}`;
+  $('#footContact').innerHTML=[p.email&&`<a class="link" href="mailto:${esc(p.email)}">${esc(p.email)}</a>`,p.phone&&esc(p.phone)].filter(Boolean).join(' · ')||ns;}
+const SPECIAL=['Professional Competencies','Practical Learning'];
+function renderSkills(){const ic={'Programming Languages':'⌨️','Frontend':'🎨','Backend & Database':'🗄️','Tools':'🧰'};
+  const main=S.skills.filter(s=>!SPECIAL.includes(s.cat)),comp=S.skills.find(s=>s.cat==='Professional Competencies');
+  $('#skillGrid').innerHTML=main.map(s=>`<article class="panel p-5 flex flex-col gap-4"><div class="flex items-start justify-between gap-2"><h3 class="text-[18px] font-semibold m-0"><span aria-hidden="true">${ic[s.cat]||'•'}</span> ${esc(s.cat)}</h3>${sampleTag(s)}</div>
+    <div class="flex flex-wrap gap-2">${chips(s.items)}</div><div class="mt-auto"><button class="btn" type="button" data-act="edit-skill" data-id="${esc(s.id)}">${t('edit')}</button></div></article>`).join('')+
+  (comp?`<article class="panel p-5 sm:col-span-2 xl:col-span-4"><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-[18px] font-semibold m-0">🧭 ${t('comp')}</h3><button class="btn" type="button" data-act="edit-skill" data-id="${esc(comp.id)}">${t('edit')}</button></div>
+    <dl class="mt-4 grid sm:grid-cols-2 xl:grid-cols-4 gap-3 m-0">${String(comp.items||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>{const [k,...r]=x.split(/\s+[—-]\s+/);return `<div class="rounded-xl p-3" style="background:var(--bg2);border:1px solid var(--line)"><dt class="head font-semibold acc">${esc(k)}</dt>${r.length?`<dd class="m-0 text-[14px] mute">${esc(r.join(' — '))}</dd>`:''}</div>`}).join('')}</dl></article>`:'');}
+function renderExp(){const tp={work:'type_work',lead:'type_lead',ops:'type_ops',speak:'type_speak',intern:'type_intern',part:'type_part',act:'type_act'};
+  $('#timeline').innerHTML=S.experiences.length?S.experiences.map(e=>`<li class="relative"><span class="tl-dot"></span><article class="panel p-5">
+    <div class="flex flex-wrap items-center gap-2">${e.period?`<span class="head text-[14px] acc">${esc(e.period)}</span>`:''}<span class="badge">${t(tp[e.type]||'type_act')}</span>${sampleTag(e)}</div>
+    <h3 class="text-[20px] font-semibold m-0 mt-2">${esc(e.role)}</h3><div class="mute text-[15px]">${esc(e.org)}</div>
+    ${e.descr?`<p class="m-0 mt-2">${esc(e.descr)}</p>`:''}
+    <div class="flex flex-wrap gap-2 mt-4"><button class="btn" type="button" data-act="edit-exp" data-id="${esc(e.id)}">${t('edit')}</button><button class="btn btn-del" type="button" data-act="del-exp" data-id="${esc(e.id)}">${t('del')}</button></div></article></li>`).join('')
+    :`<li class="mute">${t('empty_exp')}</li>`;}
+function renderProjects(){const cats=[['all',t('f_all')],['Full-Stack','Full-Stack'],['Frontend','Frontend'],['Backend','Backend'],['RF & Hardware','RF & Hardware']];
+  $('#filters').innerHTML=cats.map(([v,l])=>`<button type="button" class="btn${filter===v?' on':''}" data-act="filter" data-id="${v}" aria-pressed="${filter===v}">${esc(l)} <span class="mute">${v==='all'?S.projects.length:S.projects.filter(p=>p.category===v).length}</span></button>`).join('');
+  const list=S.projects.filter(p=>filter==='all'||p.category===filter);
+  $('#projGrid').innerHTML=list.length?list.map(p=>{const img=src(p.image),link=safeUrl(p.link);return `<article class="panel overflow-hidden flex flex-col">
+    <div class="thumb">${img?`<img src="${esc(img)}" alt="${esc(p.title)}">`:ph(p.category)}</div>
+    <div class="p-5 flex flex-col gap-3 flex-1"><div class="flex flex-wrap gap-2"><span class="badge">${esc(p.category)}</span>${sampleTag(p)}</div>
+    <h3 class="text-[20px] font-semibold m-0">${esc(p.title)}</h3><p class="m-0 mute clamp3">${esc(p.descr)}</p>
+    <div class="flex flex-wrap gap-2">${chips(p.tech)}</div>${link?`<a class="link text-[15px]" href="${esc(link)}" target="_blank" rel="noopener">${t('open_link')} ↗</a>`:''}
+    <div class="flex flex-wrap gap-2 mt-auto pt-2"><button class="btn" type="button" data-act="edit-proj" data-id="${esc(p.id)}">${t('edit')}</button><button class="btn btn-del" type="button" data-act="del-proj" data-id="${esc(p.id)}">${t('del')}</button><button class="btn" type="button" data-act="img-proj" data-id="${esc(p.id)}">${t('img')}</button></div></div></article>`}).join('')
+    :`<p class="mute">${t('empty_proj')}</p>`;}
+function renderCerts(){$('#certList').innerHTML=S.certificates.length?S.certificates.map(c=>{const u=src(c.pdf);return `<article class="panel p-5 flex flex-col gap-3">
+    <div class="flex gap-4 items-start"><div class="text-[30px] leading-none" aria-hidden="true">📜</div><div><h3 class="text-[19px] font-semibold m-0">${esc(c.title)}</h3>
+    <div class="mute text-[15px]">${esc(c.issuer)}${c.issued?` · <span class="whitespace-nowrap">${esc(c.issued)}</span>`:''}</div>
+    <div class="text-[13px] mt-1 ${u?'acc':'mute'} break-all">${u?'📎 '+esc(c.pdf_name||'certificate.pdf'):t('no_pdf')}</div></div></div>
+    <div class="flex flex-wrap gap-2 mt-auto"><a class="btn btn-pri" ${u?`href="${esc(u)}" target="_blank" rel="noopener"`:'aria-disabled="true"'}>${t('view_pdf')}</a>
+    <button class="btn" type="button" data-act="pdf-cert" data-id="${esc(c.id)}">${t('attach')}</button><button class="btn" type="button" data-act="edit-cert" data-id="${esc(c.id)}">${t('edit')}</button><button class="btn btn-del" type="button" data-act="del-cert" data-id="${esc(c.id)}">${t('del')}</button></div></article>`}).join('')
+    :`<div class="panel p-6 mute md:col-span-2">${t('empty_cert')}</div>`;}
+function renderLearn(){const l=S.skills.find(s=>s.cat==='Practical Learning');$('#learnBox').innerHTML=l?`<article class="panel p-5"><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-[18px] font-semibold m-0">🔧 ${t('learn')}</h3><button class="btn" type="button" data-act="edit-skill" data-id="${esc(l.id)}">${t('edit')}</button></div><p class="m-0 mt-1 text-[13px] mute">${t('learn_note')}</p><div class="flex flex-wrap gap-2 mt-3">${chips(l.items)}</div></article>`:''}
+async function render(){await warm();renderStatic();renderProfile();renderSkills();renderExp();renderProjects();renderCerts();renderLearn();spy()}
+
+/* ---------- scroll spy ---------- */
+let io=null;
+function spy(){io&&io.disconnect();io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===e.target.id));
+  const m=document.querySelector('#mobNav .on');m&&m.scrollIntoView({block:'nearest',inline:'center'})}},{rootMargin:'-40% 0px -55% 0px'});
+  NAV.forEach(([id])=>io.observe(document.getElementById(id)))}
+
+/* ---------- actions ---------- */
+const PROJ_F=()=>[{k:'title',label:t('f_title'),req:true},{k:'category',label:t('f_cat'),type:'select',half:true,opts:[['Full-Stack','Full-Stack'],['Frontend','Frontend'],['Backend','Backend'],['RF & Hardware','RF & Hardware']]},{k:'link',label:t('f_link'),type:'url',half:true},{k:'descr',label:t('f_desc'),type:'textarea'},{k:'tech',label:t('f_tech')},{k:'image',label:t('f_image'),type:'file',accept:'image/png,image/jpeg,image/webp,image/gif'}];
+const CERT_F=()=>[{k:'title',label:t('f_ctitle'),req:true},{k:'issuer',label:t('f_issuer'),half:true},{k:'issued',label:t('f_date'),half:true,hint:'เช่น พ.ย. 2024 – ปัจจุบัน'},{k:'pdf',label:t('f_pdf'),type:'file',accept:'application/pdf'}];
+const EXP_F=()=>[{k:'role',label:t('f_role'),req:true},{k:'org',label:t('f_org')},{k:'period',label:t('f_period'),half:true},{k:'type',label:t('f_type'),type:'select',half:true,opts:[['work',t('type_work')],['lead',t('type_lead')],['ops',t('type_ops')],['speak',t('type_speak')],['intern',t('type_intern')],['part',t('type_part')],['act',t('type_act')]]},{k:'descr',label:t('f_desc'),type:'textarea'}];
+const PROF_F=()=>[{k:'name_th',label:'ชื่อ-นามสกุล (TH)',half:true,req:true},{k:'name_en',label:'Full name (EN)',half:true},{k:'bio_th',label:'ประวัติย่อ (TH)',type:'textarea',rows:3},{k:'bio_en',label:'Short bio (EN)',type:'textarea',rows:3},
+  {k:'gpax',label:'GPAX',half:true,hint:'เช่น 3.45'},{k:'phone',label:t('phone'),type:'tel',half:true},{k:'email',label:t('email'),type:'email'},
+  {k:'degree_th',label:'ระดับการศึกษา (TH)',half:true},{k:'faculty_th',label:'คณะ (TH)',half:true},{k:'faculty_en',label:'Faculty (EN)',half:true},{k:'level',label:'ชั้นปี',half:true},{k:'hs_th',label:'โรงเรียนมัธยม (TH)',half:true},{k:'hs_en',label:'Secondary school (EN)',half:true},{k:'degree_en',label:'Degree (EN)',half:true},{k:'major_th',label:'สาขาวิชา (TH)',half:true},{k:'major_en',label:'Major (EN)',half:true},{k:'uni_th',label:'มหาวิทยาลัย (TH)',half:true},{k:'uni_en',label:'University (EN)',half:true},{k:'years',label:t('years'),hint:'เช่น 2023 – ปัจจุบัน'}];
+const find=(col,id)=>S[col].find(x=>x.id===id);
+async function withFile(item,key,file,kind){if(!file||!check(file,kind))return;const old=item[key];item[key]=await Store.upload(file,kind);if(kind==='pdf')item.pdf_name=file.name;await dropFile(old);toast(t(kind==='pdf'?'t_pdf_ok':'t_img_ok'))}
+const A={
+  async photo(){const f=await pick('image/png,image/jpeg,image/webp');if(!check(f,'img'))return;const old=S.profile.photo;const u=await Store.upload(f,'img');await Store.saveProfile({photo:u});await dropFile(old);toast(t('t_img_ok'))},
+  async 'edit-profile'(){const v=await form(t('edit_profile').replace('✏️ ',''),PROF_F(),S.profile);if(!v)return;await Store.saveProfile(v);toast(t('t_saved'))},
+  async 'edit-skill'(id){const s=find('skills',id);const v=await form(t('edit_skill')+' · '+s.cat,[{k:'items',label:t('f_items'),type:'textarea',rows:3}],s);if(!v)return;await Store.save('skills',{...s,items:v.items,sample:0});toast(t('t_saved'))},
+  async 'add-exp'(){const v=await form(t('new_exp'),EXP_F(),{type:'work'});if(!v)return;await Store.save('experiences',{...v,sort:S.experiences.length,sample:0});toast(t('t_saved'))},
+  async 'edit-exp'(id){const e=find('experiences',id);const v=await form(t('edit_exp'),EXP_F(),e);if(!v)return;await Store.save('experiences',{...e,...v,sample:0});toast(t('t_saved'))},
+  async 'del-exp'(id){if(await ask(t('confirm_del'))){await Store.del('experiences',id);toast(t('t_deleted'))}},
+  async 'add-proj'(){const v=await form(t('new_proj'),PROJ_F(),{category:filter==='all'?'Full-Stack':filter});if(!v)return;const it={title:v.title,category:v.category,descr:v.descr,tech:v.tech,link:v.link,image:'',sample:0};await withFile(it,'image',v.image,'img');await Store.save('projects',it);toast(t('t_saved'))},
+  async 'edit-proj'(id){const p=find('projects',id);const v=await form(t('edit_proj'),PROJ_F(),{...p,image:''});if(!v)return;const it={...p,title:v.title,category:v.category,descr:v.descr,tech:v.tech,link:v.link,sample:0};await withFile(it,'image',v.image,'img');await Store.save('projects',it);toast(t('t_saved'))},
+  async 'img-proj'(id){const f=await pick('image/png,image/jpeg,image/webp,image/gif');if(!f)return;const it={...find('projects',id)};await withFile(it,'image',f,'img');await Store.save('projects',it)},
+  async 'del-proj'(id){if(await ask(t('confirm_del'))){await Store.del('projects',id);toast(t('t_deleted'))}},
+  async 'add-cert'(){const v=await form(t('new_cert'),CERT_F());if(!v)return;const it={title:v.title,issuer:v.issuer,issued:v.issued,pdf:'',pdf_name:''};await withFile(it,'pdf',v.pdf,'pdf');await Store.save('certificates',it);toast(t('t_saved'))},
+  async 'edit-cert'(id){const c=find('certificates',id);const v=await form(t('edit_cert'),CERT_F(),{...c,pdf:''});if(!v)return;const it={...c,title:v.title,issuer:v.issuer,issued:v.issued};await withFile(it,'pdf',v.pdf,'pdf');await Store.save('certificates',it);toast(t('t_saved'))},
+  async 'pdf-cert'(id){const f=await pick('application/pdf');if(!f)return;const it={...find('certificates',id)};await withFile(it,'pdf',f,'pdf');await Store.save('certificates',it)},
+  async 'del-cert'(id){if(await ask(t('confirm_del'))){await Store.del('certificates',id);toast(t('t_deleted'))}},
+  async filter(id){filter=id},
+  async login(){await login()}};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const fn=A[b.dataset.act];if(!fn)return;e.preventDefault();
+  try{await fn(b.dataset.id);await render()}catch(err){if(err.message!=='auth')toast(t('t_err')+': '+err.message,'err')}});
+$('#langBtn').onclick=()=>{lang=lang==='th'?'en':'th';LS.set('pf_lang',lang);render()};
+$('#themeBtn').onclick=()=>{const d=!root.classList.contains('dark');root.classList.toggle('dark',d);root.dataset.theme=d?'dark':'light';LS.set('pf_theme_v2',root.dataset.theme);renderStatic();spy()};
+
+/* scope ticks */
+$('#ticks').innerHTML=Array.from({length:72},(_,i)=>{const a=i*5*Math.PI/180,r1=i%6?184:176,r2=192;return `<line x1="${(200+r1*Math.sin(a)).toFixed(1)}" y1="${(200-r1*Math.cos(a)).toFixed(1)}" x2="${(200+r2*Math.sin(a)).toFixed(1)}" y2="${(200-r2*Math.cos(a)).toFixed(1)}"/>`}).join('');
+
+(async()=>{await Store.init();try{await Store.load()}catch(e){toast(t('t_err')+': '+e.message,'err')}await render()})();
+}
+</script>
+</body>
+</html>
