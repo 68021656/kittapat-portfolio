@@ -1,4 +1,4 @@
-# Publishes public/ to GitHub Pages on every push to main.
+# Publishes the repo root to GitHub Pages on every push to main.
 # One-time setup: repo Settings → Pages → Source: "GitHub Actions"
 name: Deploy to GitHub Pages
 on:
@@ -23,6 +23,6 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: .
       - id: deployment
         uses: actions/deploy-pages@v4

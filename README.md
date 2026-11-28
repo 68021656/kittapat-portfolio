@@ -2,7 +2,9 @@
 
 ```
 kittapat-portfolio/
-├── public/index.html            ← หน้าเว็บ (HTML5 + Tailwind CDN + Vanilla JS)
+├── index.html                   ← หน้าเว็บ (HTML5 + Tailwind CDN + Vanilla JS)
+├── data.json                    ← ข้อมูลที่แสดงบนเว็บ (แก้ผ่านหน้าเว็บได้)
+├── profile.jpg / uploads/       ← รูปและ PDF
 ├── functions/api/[[path]].js    ← Pages Functions: REST API ทั้งหมดใต้ /api/*
 ├── schema.sql                   ← ตาราง D1 + ข้อมูลเริ่มต้น
 └── wrangler.toml                ← การผูก D1 (DB) และ R2 (BUCKET)
@@ -62,7 +64,7 @@ npx wrangler pages dev
    - Repository access: **Only select repositories** → `kittapat-portfolio`
    - Permissions → Repository → **Contents: Read and write**
 2. เปิดเว็บ → กดปุ่ม **🔒 ผู้ดูแล** มุมขวาบน → วาง token
-3. แก้ไข / เพิ่ม / ลบ / อัปโหลดรูปและ PDF ได้ในหน้าเว็บ — ทุกครั้งจะ commit ลง `public/data.json` และ `public/uploads/` อัตโนมัติ
+3. แก้ไข / เพิ่ม / ลบ / อัปโหลดรูปและ PDF ได้ในหน้าเว็บ — ทุกครั้งจะ commit ลง `data.json` และ `uploads/` อัตโนมัติ
    ผู้เข้าชมเห็นการเปลี่ยนแปลงหลัง GitHub Pages deploy เสร็จ (~1 นาที)
 
 token ถูกเก็บไว้เฉพาะในเบราว์เซอร์ที่ล็อกอิน กดปุ่ม 🔓 อีกครั้งเพื่อออกจากระบบ

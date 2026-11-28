@@ -313,7 +313,7 @@ async function warm(){const ks=[S.profile.photo,...S.projects.map(p=>p.image),..
   for(const k of ks){try{const b=await IDB.get(k.slice(4));if(b)URLS[k]=URL.createObjectURL(b)}catch(e){}}}
 async function dropFile(u){if(!u)return;if(URLS[u]){URL.revokeObjectURL(URLS[u]);delete URLS[u]}
   if(Store.mode==='local'&&u.startsWith('idb:')){try{await IDB.del(u.slice(4))}catch(e){}}
-  else if(Store.mode==='gh'&&u.startsWith('uploads/')){try{const f=await Store.ghGet(u);await Store.ghApi(`contents/${GH.dir}/${u}`,{method:'DELETE',body:{message:'Remove replaced file',sha:f.sha,branch:GH.branch}})}catch(e){}}}
+  else if(Store.mode==='gh'&&u.startsWith('uploads/')){try{const f=await Store.ghGet(u);await Store.ghApi(`contents/${u}`,{method:'DELETE',body:{message:'Remove replaced file',sha:f.sha,branch:GH.branch}})}catch(e){}}}
 function shrink(file,max=1200){return new Promise(res=>{if(file.type==='image/gif')return res(file);const img=new Image(),u=URL.createObjectURL(file);
   img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b?new File([b],'image.jpg',{type:'image/jpeg'}):file),'image/jpeg',.86)};
   img.onerror=()=>{URL.revokeObjectURL(u);res(file)};img.src=u})}
@@ -324,7 +324,7 @@ function check(file,kind){if(!file)return false;
 function pick(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=()=>res(i.files[0]||null);i.click()})}
 
 /* ---------- data store: Cloudflare API → GitHub (commits data.json) → this browser ---------- */
-const GH={owner:'68021656',repo:'kittapat-portfolio',branch:'main',dir:'public'};
+const GH={owner:'68021656',repo:'kittapat-portfolio',branch:'main'};
 const b64enc=b=>{let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)};
 const b64dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 const Store={mode:'local',token:LS.get('pf_token',''),gh:LS.get('pf_gh_token',''),sha:null,
@@ -338,8 +338,8 @@ const Store={mode:'local',token:LS.get('pf_token',''),gh:LS.get('pf_gh_token',''
     const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/${path}`,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store'});
     if(r.status===401){this.gh='';LS.set('pf_gh_token','');renderStatic();toast(t('t_login_bad'),'err');throw new Error('auth')}
     if(!r.ok){let m=r.status;try{m=(await r.json()).message||m}catch(e){}const err=new Error(m);err.status=r.status;throw err}return r.json()},
-  ghGet(file){return this.ghApi(`contents/${GH.dir}/${file}?ref=${GH.branch}`)},
-  ghPut(file,b64,msg,sha){return this.ghApi(`contents/${GH.dir}/${file}`,{method:'PUT',body:{message:msg,content:b64,branch:GH.branch,...(sha?{sha}:{})}})},
+  ghGet(file){return this.ghApi(`contents/${file}?ref=${GH.branch}`)},
+  ghPut(file,b64,msg,sha){return this.ghApi(`contents/${file}`,{method:'PUT',body:{message:msg,content:b64,branch:GH.branch,...(sha?{sha}:{})}})},
   async commit(msg){const data=b64enc(new TextEncoder().encode(JSON.stringify(S,null,2)+'\n'));
     for(let i=0;i<2;i++){try{if(!this.sha){try{this.sha=(await this.ghGet('data.json')).sha}catch(e){if(e.status!==404)throw e}}
       const r=await this.ghPut('data.json',data,msg,this.sha);this.sha=r.content.sha;return}
