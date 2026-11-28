@@ -54,3 +54,15 @@ npx wrangler pages dev
 5. รอ SSL สถานะ Active (ปกติไม่กี่นาที) แล้วเปิด https://kittapat.dev
 
 หน้าเว็บตั้ง canonical / Open Graph เป็น https://kittapat.dev/ ไว้แล้ว
+
+## แก้ไขข้อมูลผ่านหน้าเว็บ (GitHub Pages)
+บน `68021656.github.io/kittapat-portfolio` ผู้เข้าชมเห็นแบบอ่านอย่างเดียว เจ้าของเข้าสู่โหมดแก้ไขได้ดังนี้
+
+1. สร้าง token: GitHub → Settings → Developer settings → **Fine-grained tokens** → Generate new token
+   - Repository access: **Only select repositories** → `kittapat-portfolio`
+   - Permissions → Repository → **Contents: Read and write**
+2. เปิดเว็บ → กดปุ่ม **🔒 ผู้ดูแล** มุมขวาบน → วาง token
+3. แก้ไข / เพิ่ม / ลบ / อัปโหลดรูปและ PDF ได้ในหน้าเว็บ — ทุกครั้งจะ commit ลง `public/data.json` และ `public/uploads/` อัตโนมัติ
+   ผู้เข้าชมเห็นการเปลี่ยนแปลงหลัง GitHub Pages deploy เสร็จ (~1 นาที)
+
+token ถูกเก็บไว้เฉพาะในเบราว์เซอร์ที่ล็อกอิน กดปุ่ม 🔓 อีกครั้งเพื่อออกจากระบบ

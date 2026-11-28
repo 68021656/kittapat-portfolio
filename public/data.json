@@ -1,0 +1,244 @@
+{
+  "profile": {
+    "name_th": "นายกฤตพรรธ จิตตรีงาม",
+    "name_en": "Mr. Kittapat Chittringarm",
+    "bio_th": "นักศึกษาชั้นปีที่ 2 สาขาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT) มหาวิทยาลัยศรีปทุม และประธานชมรมวิทยุสมัครเล่น มีประสบการณ์ด้านการพัฒนาระบบสารสนเทศ การบริหารองค์กรนักศึกษา และการสนับสนุนการสื่อสารในภารกิจฉุกเฉินร่วมกับหน่วยงานภาครัฐ",
+    "bio_en": "Second-year ICT student at Sripatum University and President of the SPU Amateur Radio & Digital Communications Club, with hands-on experience in IT development, student leadership and emergency communications support alongside government agencies.",
+    "gpax": "3.86",
+    "email": "kittapat.chi@spumail.net",
+    "phone": "",
+    "photo": "profile.jpg",
+    "degree_th": "ปริญญาตรี",
+    "degree_en": "Bachelor's degree",
+    "faculty_th": "คณะเทคโนโลยีสารสนเทศ",
+    "faculty_en": "Faculty of Information Technology",
+    "level": "2",
+    "major_th": "เทคโนโลยีสารสนเทศและการสื่อสาร (ICT)",
+    "major_en": "Information and Communication Technology (ICT)",
+    "uni_th": "มหาวิทยาลัยศรีปทุม",
+    "uni_en": "Sripatum University",
+    "years": "",
+    "hs_th": "โรงเรียนดอนเมืองทหารอากาศบำรุง",
+    "hs_en": "Don Mueang Air Force Bumrung School"
+  },
+  "skills": [
+    {
+      "id": "sk1",
+      "cat": "Programming Languages",
+      "items": "Python, SQL",
+      "sample": 0
+    },
+    {
+      "id": "sk2",
+      "cat": "Frontend",
+      "items": "HTML5, CSS3, Tailwind CSS, JavaScript",
+      "sample": 1
+    },
+    {
+      "id": "sk3",
+      "cat": "Backend & Database",
+      "items": "Python, SQLite, การออกแบบและจัดการฐานข้อมูล",
+      "sample": 0
+    },
+    {
+      "id": "sk4",
+      "cat": "Tools",
+      "items": "Git & GitHub, VS Code, Cloudflare Pages / D1 / R2",
+      "sample": 1
+    },
+    {
+      "id": "sk5",
+      "cat": "Professional Competencies",
+      "items": "Leadership — การบริหารชมรมและทีมงาน, Coordination — การประสานงานหน่วยงานและองค์กร, Radio Communication — การปฏิบัติงานข่ายวิทยุ VHF, Emergency Operations — การสื่อสารสนับสนุนภารกิจฉุกเฉิน, IT Development — การพัฒนาระบบสารสนเทศ, Database — การออกแบบและจัดการฐานข้อมูล, Public Speaking — การบรรยายและถ่ายทอดความรู้, Project Management — การวางแผนและดำเนินโครงการ",
+      "sample": 0
+    },
+    {
+      "id": "sk6",
+      "cat": "Practical Learning",
+      "items": "การบริหารจัดการกิจกรรมและการทำงานเป็นทีม, การประสานงานระหว่างหน่วยงานและองค์กรภายนอก, การปฏิบัติงานวิทยุสมัครเล่น, การสื่อสารผ่านข่ายวิทยุ VHF, ระบบสื่อสารดิจิทัลและ Push-to-Talk over Cellular (PoC), ระบบสื่อสาร APRS, สายอากาศวิทยุสมัครเล่น, การพัฒนาระบบสารสนเทศและฐานข้อมูล, ระบบสื่อสารผ่านเครือข่าย, ระบบสนับสนุนการสื่อสารฉุกเฉิน",
+      "sample": 0
+    }
+  ],
+  "experiences": [
+    {
+      "id": "ex0a",
+      "role": "พนักงานวิทยุอาสา",
+      "org": "กองสื่อสารและโทรคมนาคม สำนักงานปลัดกระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม",
+      "period": "ธ.ค. 2025 – ก.พ. 2026 (3 เดือน)",
+      "type": "work",
+      "descr": "",
+      "sample": 0
+    },
+    {
+      "id": "ex0b",
+      "role": "RADO COMU",
+      "org": "หน่วยบริการเทคโนโลยีสารสนเทศและการสื่อสารในสถานการณ์ฉุกเฉิน มหาวิทยาลัยธรรมศาสตร์",
+      "period": "มี.ค. 2025 – พ.ค. 2025 (3 เดือน)",
+      "type": "work",
+      "descr": "",
+      "sample": 0
+    },
+    {
+      "id": "ex1",
+      "role": "ประธานชมรมวิทยุสมัครเล่น มหาวิทยาลัยศรีปทุม (President — SPU Amateur Radio & Digital Communications Club)",
+      "org": "สังกัดองค์การบริหารนักศึกษา มหาวิทยาลัยศรีปทุม",
+      "period": "ปัจจุบัน",
+      "type": "lead",
+      "descr": "บริหารงานชมรม วางแผนกิจกรรม กำหนดทิศทางการดำเนินงาน ประสานงานกับอาจารย์ที่ปรึกษา หน่วยงานภายใน และองค์กรวิทยุสมัครเล่นภายนอก",
+      "sample": 0
+    },
+    {
+      "id": "ex2",
+      "role": "พนักงานวิทยุข่าย (Radio Network Operator)",
+      "org": "ข่ายวิทยุสื่อสาร",
+      "period": "",
+      "type": "lead",
+      "descr": "ปฏิบัติงานด้านการติดต่อสื่อสารผ่านข่ายวิทยุ สนับสนุนการประสานงานและการส่งต่อข้อมูลข่าวสารตามภารกิจที่ได้รับมอบหมาย",
+      "sample": 0
+    },
+    {
+      "id": "ex3",
+      "role": "ผู้สนับสนุนงานด้านการสื่อสารและกิจการนักศึกษา",
+      "org": "กลุ่มงานกิจการนักศึกษา มหาวิทยาลัยศรีปทุม",
+      "period": "",
+      "type": "lead",
+      "descr": "นำความรู้ด้านวิทยุสื่อสารและเทคโนโลยีดิจิทัลมาสนับสนุนการประสานงานกิจกรรมและการสื่อสารเพื่อความปลอดภัย",
+      "sample": 0
+    },
+    {
+      "id": "ex4",
+      "role": "การฝึกซ้อมแผนเผชิญเหตุ Tabletop Exercise (TTX)",
+      "org": "สำนักงาน กสทช. เขต 11 · กรมป้องกันและบรรเทาสาธารณภัย จังหวัดปทุมธานี",
+      "period": "",
+      "type": "ops",
+      "descr": "มีส่วนร่วมในการฝึกซ้อมด้านการประสานงานและการสื่อสารในสถานการณ์ฉุกเฉินร่วมกับหน่วยงานภาครัฐ",
+      "sample": 0
+    },
+    {
+      "id": "ex5",
+      "role": "ภารกิจสนับสนุนการสื่อสารในกิจกรรมระดมกำลัง",
+      "org": "พื้นที่กรุงเทพมหานคร",
+      "period": "2568",
+      "type": "ops",
+      "descr": "ร่วมสนับสนุนภารกิจด้านการสื่อสารและการประสานงาน",
+      "sample": 0
+    },
+    {
+      "id": "ex6",
+      "role": "ภารกิจเหตุอาคารสำนักงานการตรวจเงินแผ่นดินถล่ม",
+      "org": "สนับสนุนการสื่อสารภาคสนาม",
+      "period": "",
+      "type": "ops",
+      "descr": "มีส่วนร่วมในภารกิจสนับสนุนการสื่อสาร เพื่อสนับสนุนการประสานงานภาคสนาม",
+      "sample": 0
+    },
+    {
+      "id": "ex7",
+      "role": "การปฏิบัติงานสถานีควบคุมข่ายวิทยุสมัครเล่น",
+      "org": "VRA · สถานีควบคุมข่าย HS1AB",
+      "period": "",
+      "type": "ops",
+      "descr": "สนับสนุนการปฏิบัติงานข่ายวิทยุของ VRA มีประสบการณ์เกี่ยวข้องกับสถานีควบคุมข่าย HS1AB และสนับสนุนภารกิจการสื่อสารบริเวณสนามหลวง",
+      "sample": 0
+    },
+    {
+      "id": "ex8",
+      "role": "วิทยากรถ่ายทอดความรู้ด้านเทคโนโลยีและกิจการวิทยุสมัครเล่น",
+      "org": "โรงเรียนดอนเมืองทหารอากาศบำรุง · โรงเรียนเทพศิรินทร์ นนทบุรี · มหาวิทยาลัยธรรมศาสตร์ ศูนย์รังสิต · โรงเรียนฤทธิยะวรรณาลัย · โรงเรียนรัตนโกสินทร์สมโภช",
+      "period": "",
+      "type": "speak",
+      "descr": "ร่วมบรรยายและถ่ายทอดความรู้ด้านเทคโนโลยีและวิทยุสมัครเล่นในสถานศึกษา 5 แห่ง",
+      "sample": 0
+    }
+  ],
+  "projects": [
+    {
+      "id": "pr1",
+      "title": "ระบบรับและจัดเก็บข้อมูล APRS",
+      "category": "Backend",
+      "descr": "พัฒนาระบบรับข้อมูล APRS และจัดเก็บลงฐานข้อมูลเพื่อนำไปใช้งานต่อ",
+      "tech": "Python, SQLite, APRS",
+      "image": "",
+      "link": "",
+      "sample": 0
+    },
+    {
+      "id": "pr2",
+      "title": "สายอากาศ Yagi 5 Elements ย่าน 145 MHz",
+      "category": "RF & Hardware",
+      "descr": "ออกแบบและทดลองสายอากาศ Yagi 5 อิลิเมนต์สำหรับย่านความถี่ 145 MHz",
+      "tech": "VHF, Antenna Design",
+      "image": "",
+      "link": "",
+      "sample": 0
+    },
+    {
+      "id": "pr3",
+      "title": "ระบบสนับสนุนการสื่อสารฉุกเฉินภายในมหาวิทยาลัย",
+      "category": "Full-Stack",
+      "descr": "พัฒนาระบบช่วยสนับสนุนการประสานงานและการสื่อสารในสถานการณ์ฉุกเฉินภายในมหาวิทยาลัย",
+      "tech": "Information System, Database",
+      "image": "",
+      "link": "",
+      "sample": 0
+    },
+    {
+      "id": "pr4",
+      "title": "ระบบฐานข้อมูลและสารสนเทศชมรมวิทยุสมัครเล่น",
+      "category": "Full-Stack",
+      "descr": "พัฒนาระบบฐานข้อมูลและระบบสารสนเทศสำหรับงานของชมรมวิทยุสมัครเล่น",
+      "tech": "Database, Information System",
+      "image": "",
+      "link": "",
+      "sample": 0
+    },
+    {
+      "id": "pr5",
+      "title": "ระบบฝึกเรียนรู้รหัสมอร์ส (Morse Code Training)",
+      "category": "Frontend",
+      "descr": "ระบบช่วยฝึกการรับ–ส่งรหัสมอร์สสำหรับผู้เริ่มต้น",
+      "tech": "Morse Code",
+      "image": "",
+      "link": "",
+      "sample": 0
+    },
+    {
+      "id": "pr6",
+      "title": "ศึกษาและทดลองระบบสื่อสาร VHF และ PoC",
+      "category": "RF & Hardware",
+      "descr": "ศึกษาและทดลองการสื่อสารผ่านข่ายวิทยุ VHF และ Push-to-Talk over Cellular",
+      "tech": "VHF, PoC",
+      "image": "",
+      "link": "",
+      "sample": 0
+    },
+    {
+      "id": "pr7",
+      "title": "เว็บไซต์พอร์ตโฟลิโอส่วนตัว",
+      "category": "Full-Stack",
+      "descr": "Single-page portfolio สองภาษา พร้อมระบบจัดการผลงานและใบรับรอง รันบน Cloudflare Pages, D1 และ R2",
+      "tech": "HTML5, Tailwind CSS, Vanilla JS, Cloudflare D1, R2",
+      "image": "",
+      "link": "",
+      "sample": 0
+    }
+  ],
+  "certificates": [
+    {
+      "id": "ce1",
+      "title": "ฝึกอบรมพนักงานเจ้าหน้าที่ส่งเสริมความประพฤตินักเรียนและนักศึกษา กระทรวงศึกษาธิการ",
+      "issuer": "สำนักงานปลัดกระทรวงศึกษาธิการ",
+      "issued": "มี.ค. 2025 – ปัจจุบัน",
+      "pdf": "",
+      "pdf_name": ""
+    },
+    {
+      "id": "ce2",
+      "title": "ประกาศนียบัตรพนักงานวิทยุสมัครเล่นขั้นต้น",
+      "issuer": "คณะกรรมการกิจการกระจายเสียง กิจการโทรทัศน์ และกิจการโทรคมนาคมแห่งชาติ (กสทช.)",
+      "issued": "พ.ย. 2024 – ปัจจุบัน",
+      "pdf": "",
+      "pdf_name": ""
+    }
+  ]
+}

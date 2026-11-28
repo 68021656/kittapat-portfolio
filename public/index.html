@@ -84,6 +84,10 @@ h1,h2,h3,.head{font-family:'Chakra Petch','IBM Plex Sans Thai',sans-serif;line-h
 @keyframes tin{from{transform:translateY(8px);opacity:0}}
 .seg span{padding:2px 6px;border-radius:6px}.seg span.on{background:var(--acc);color:var(--on)}
 .clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* visitors on GitHub Pages see a read-only page */
+.ro [data-act]:not([data-act=filter]):not([data-act=login]):not(.photo){display:none!important}
+.ro .photo{pointer-events:none}.ro .photo span,.ro [data-i=sample_note]{display:none}
+.saving{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:90}
 a.link{color:var(--acc);text-decoration:none}a.link:hover{text-decoration:underline}
 </style>
 </head>
@@ -218,7 +222,7 @@ sample_note:'รายการที่มีป้าย “ตัวอย่
 empty_proj:'ยังไม่มีผลงานในหมวดนี้',empty_cert:'ยังไม่มีใบรับรอง กด “เพิ่มใบรับรองใหม่” เพื่อเริ่มต้น',empty_exp:'ยังไม่มีประสบการณ์',no_pdf:'ยังไม่ได้แนบไฟล์',
 save:'บันทึก',cancel:'ยกเลิก',confirm_del:'ยืนยันการลบรายการนี้? ไม่สามารถย้อนกลับได้',yes_del:'ลบรายการ',
 t_img_ok:'อัปโหลดรูปภาพสำเร็จ',t_pdf_ok:'แนบไฟล์ PDF สำเร็จ',t_saved:'บันทึกเรียบร้อย',t_deleted:'ลบเรียบร้อย',t_bad_img:'กรุณาเลือกไฟล์รูปภาพ (PNG, JPG, WebP)',t_bad_pdf:'กรุณาเลือกไฟล์ PDF',t_big:'ไฟล์ใหญ่เกิน 10 MB',t_quota:'พื้นที่จัดเก็บในเบราว์เซอร์เต็ม',t_err:'เกิดข้อผิดพลาด',t_session:'เบราว์เซอร์นี้เก็บไฟล์ถาวรไม่ได้ ไฟล์จะหายเมื่อรีเฟรช',t_login_ok:'เข้าสู่ระบบผู้ดูแลแล้ว',t_login_bad:'โทเคนไม่ถูกต้อง',
-mode_local:'โหมดออฟไลน์ · ข้อมูลบันทึกในเบราว์เซอร์นี้',mode_api:'เชื่อมต่อ Cloudflare D1 + R2 แล้ว',admin:'🔒 ผู้ดูแล',login:'เข้าสู่ระบบผู้ดูแล',contact:'ติดต่อ',
+mode_local:'โหมดออฟไลน์ · ข้อมูลบันทึกในเบราว์เซอร์นี้',mode_gh:'ข้อมูลจาก GitHub',mode_gh_edit:'โหมดแก้ไข · บันทึกขึ้น GitHub ทันที',admin_on:'🔓 โหมดแก้ไข',gh_login:'เข้าสู่โหมดแก้ไขด้วย GitHub token',gh_hint:'ใช้ Fine-grained token ที่ให้สิทธิ์ Contents: Read and write เฉพาะ repo kittapat-portfolio โทเคนเก็บไว้ในเบราว์เซอร์นี้เท่านั้น',gh_signed:'เบราว์เซอร์นี้อยู่ในโหมดแก้ไข (ใช้ GitHub token) ต้องการออกจากระบบหรือไม่?',logout:'ออกจากระบบ',t_logout:'ออกจากระบบแล้ว',t_saved_gh:'บันทึกขึ้น GitHub แล้ว — ผู้เข้าชมจะเห็นภายในประมาณ 1 นาที',saving:'กำลังบันทึกขึ้น GitHub…',mode_api:'เชื่อมต่อ Cloudflare D1 + R2 แล้ว',admin:'🔒 ผู้ดูแล',login:'เข้าสู่ระบบผู้ดูแล',contact:'ติดต่อ',
 f_title:'ชื่อผลงาน',f_cat:'ประเภทผลงาน',f_desc:'รายละเอียด',f_tech:'เทคโนโลยีที่ใช้ (คั่นด้วย ,)',f_link:'ลิงก์ผลงาน (https://…)',f_image:'รูปภาพผลงาน',f_role:'ตำแหน่ง',f_org:'บริษัท / หน่วยงาน',f_period:'ช่วงเวลา',f_type:'ประเภท',f_ctitle:'ชื่อหลักสูตร / ใบรับรอง',f_issuer:'ผู้จัด / ผู้ออกใบรับรอง',f_date:'ช่วงเวลา / วันที่ได้รับ',f_pdf:'ไฟล์ PDF ใบรับรอง',f_items:'รายการทักษะ (คั่นด้วย ,)',
 new_proj:'เพิ่มผลงานใหม่',edit_proj:'แก้ไขผลงาน',new_cert:'เพิ่มใบรับรองใหม่',edit_cert:'แก้ไขใบรับรอง',new_exp:'เพิ่มประสบการณ์',edit_exp:'แก้ไขประสบการณ์',edit_skill:'แก้ไขทักษะ',projects_n:'ผลงาน',certs_n:'ใบรับรอง'},
 en:{nav_about:'About Me',nav_edu:'Education',nav_skills:'Skills',nav_exp:'Leadership & Experience',nav_proj:'Technical Projects',nav_cert:'Training & Certifications',
@@ -231,7 +235,7 @@ sample_note:'Items tagged “Sample” are demo content — edit them to add you
 empty_proj:'No projects in this category yet',empty_cert:'No certificates yet. Use “Add certificate” to start.',empty_exp:'No experience yet',no_pdf:'No file attached',
 save:'Save',cancel:'Cancel',confirm_del:'Delete this item? This cannot be undone.',yes_del:'Delete',
 t_img_ok:'Image uploaded',t_pdf_ok:'PDF attached',t_saved:'Saved',t_deleted:'Deleted',t_bad_img:'Please choose an image (PNG, JPG, WebP)',t_bad_pdf:'Please choose a PDF file',t_big:'File is larger than 10 MB',t_quota:'Browser storage is full',t_err:'Something went wrong',t_session:'This browser can’t keep files; they will vanish on reload',t_login_ok:'Signed in as admin',t_login_bad:'Invalid token',
-mode_local:'Offline mode · saved in this browser',mode_api:'Connected to Cloudflare D1 + R2',admin:'🔒 Admin',login:'Admin sign-in',contact:'Contact',
+mode_local:'Offline mode · saved in this browser',mode_gh:'Content from GitHub',mode_gh_edit:'Edit mode · saves straight to GitHub',admin_on:'🔓 Edit mode',gh_login:'Enter edit mode with a GitHub token',gh_hint:'Use a fine-grained token with Contents: Read and write on kittapat-portfolio only. It is stored in this browser only.',gh_signed:'This browser is in edit mode (GitHub token). Sign out?',logout:'Sign out',t_logout:'Signed out',t_saved_gh:'Saved to GitHub — visitors see it in about a minute',saving:'Saving to GitHub…',mode_api:'Connected to Cloudflare D1 + R2',admin:'🔒 Admin',login:'Admin sign-in',contact:'Contact',
 f_title:'Project name',f_cat:'Category',f_desc:'Description',f_tech:'Tech stack (comma separated)',f_link:'Project link (https://…)',f_image:'Project image',f_role:'Position',f_org:'Company / organisation',f_period:'Period',f_type:'Type',f_ctitle:'Course / certificate name',f_issuer:'Issuer',f_date:'Valid period / date',f_pdf:'Certificate PDF',f_items:'Skills (comma separated)',
 new_proj:'New project',edit_proj:'Edit project',new_cert:'New certificate',edit_cert:'Edit certificate',new_exp:'New experience',edit_exp:'Edit experience',edit_skill:'Edit skills',projects_n:'Projects',certs_n:'Certificates'}};
 let lang=LS.get('pf_lang','th');
@@ -304,10 +308,12 @@ const IDB={p:null,open(){return this.p||(this.p=new Promise((ok,no)=>{const r=in
   async q(mode,fn){const db=await this.open();return new Promise((ok,no)=>{const x=fn(db.transaction('f',mode).objectStore('f'));x.onsuccess=()=>ok(x.result);x.onerror=()=>no(x.error)})},
   put(k,v){return this.q('readwrite',s=>s.put(v,k))},get(k){return this.q('readonly',s=>s.get(k))},del(k){return this.q('readwrite',s=>s.delete(k))}};
 const URLS={};
-const src=u=>!u?'':u.startsWith('idb:')?(URLS[u]||''):u;
+const src=u=>!u?'':(URLS[u]||(u.startsWith('idb:')?'':u));
 async function warm(){const ks=[S.profile.photo,...S.projects.map(p=>p.image),...S.certificates.map(c=>c.pdf)].filter(u=>u&&u.startsWith('idb:')&&!URLS[u]);
   for(const k of ks){try{const b=await IDB.get(k.slice(4));if(b)URLS[k]=URL.createObjectURL(b)}catch(e){}}}
-async function dropFile(u){if(Store.mode!=='local'||!u||!u.startsWith('idb:'))return;try{await IDB.del(u.slice(4))}catch(e){}if(URLS[u]){URL.revokeObjectURL(URLS[u]);delete URLS[u]}}
+async function dropFile(u){if(!u)return;if(URLS[u]){URL.revokeObjectURL(URLS[u]);delete URLS[u]}
+  if(Store.mode==='local'&&u.startsWith('idb:')){try{await IDB.del(u.slice(4))}catch(e){}}
+  else if(Store.mode==='gh'&&u.startsWith('uploads/')){try{const f=await Store.ghGet(u);await Store.ghApi(`contents/${GH.dir}/${u}`,{method:'DELETE',body:{message:'Remove replaced file',sha:f.sha,branch:GH.branch}})}catch(e){}}}
 function shrink(file,max=1200){return new Promise(res=>{if(file.type==='image/gif')return res(file);const img=new Image(),u=URL.createObjectURL(file);
   img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b?new File([b],'image.jpg',{type:'image/jpeg'}):file),'image/jpeg',.86)};
   img.onerror=()=>{URL.revokeObjectURL(u);res(file)};img.src=u})}
@@ -317,27 +323,61 @@ function check(file,kind){if(!file)return false;
   if(file.size>10*1024*1024){toast(t('t_big'),'err');return false}return true}
 function pick(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=()=>res(i.files[0]||null);i.click()})}
 
-/* ---------- data store: Cloudflare API if available, else browser ---------- */
-const Store={mode:'local',token:LS.get('pf_token',''),
-  async init(){try{const r=await fetch('/api/health',{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.ok===true)this.mode='api'}}catch(e){}},
+/* ---------- data store: Cloudflare API → GitHub (commits data.json) → this browser ---------- */
+const GH={owner:'68021656',repo:'kittapat-portfolio',branch:'main',dir:'public'};
+const b64enc=b=>{let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)};
+const b64dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const Store={mode:'local',token:LS.get('pf_token',''),gh:LS.get('pf_gh_token',''),sha:null,
+  canEdit(){return this.mode!=='gh'||!!this.gh},
+  async init(){try{const r=await fetch('/api/health',{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.ok===true){this.mode='api';return}}}catch(e){}
+    if(/\.github\.io$/i.test(location.hostname))this.mode='gh'},
   async api(path,opt={}){const h={};if(this.token)h.Authorization='Bearer '+this.token;let body=opt.body;if(opt.json){h['Content-Type']='application/json';body=JSON.stringify(opt.json)}
     const r=await fetch('/api/'+path,{method:opt.method||'GET',headers:h,body});if(r.status===401){login();throw new Error('auth')}
     if(!r.ok){let m=r.status;try{m=(await r.json()).error||m}catch(e){}throw new Error(m)}return r.json()},
+  async ghApi(path,opt={}){const h={Accept:'application/vnd.github+json',Authorization:'Bearer '+this.gh};if(opt.body)h['Content-Type']='application/json';
+    const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/${path}`,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store'});
+    if(r.status===401){this.gh='';LS.set('pf_gh_token','');renderStatic();toast(t('t_login_bad'),'err');throw new Error('auth')}
+    if(!r.ok){let m=r.status;try{m=(await r.json()).message||m}catch(e){}const err=new Error(m);err.status=r.status;throw err}return r.json()},
+  ghGet(file){return this.ghApi(`contents/${GH.dir}/${file}?ref=${GH.branch}`)},
+  ghPut(file,b64,msg,sha){return this.ghApi(`contents/${GH.dir}/${file}`,{method:'PUT',body:{message:msg,content:b64,branch:GH.branch,...(sha?{sha}:{})}})},
+  async commit(msg){const data=b64enc(new TextEncoder().encode(JSON.stringify(S,null,2)+'\n'));
+    for(let i=0;i<2;i++){try{if(!this.sha){try{this.sha=(await this.ghGet('data.json')).sha}catch(e){if(e.status!==404)throw e}}
+      const r=await this.ghPut('data.json',data,msg,this.sha);this.sha=r.content.sha;return}
+      catch(e){if(i===0&&(e.status===409||e.status===422)){this.sha=null;continue}throw e}}},
+  apply(d){S={...JSON.parse(JSON.stringify(DEFAULTS)),...d,profile:{...DEFAULTS.profile,...(d.profile||{})}};COLS.forEach(c=>{if(!Array.isArray(S[c]))S[c]=[]});if(!S.profile.photo)S.profile.photo=DEFAULTS.profile.photo},
   async load(){if(this.mode==='api'){const d=await this.api('all');S={profile:{...DEFAULTS.profile,...(d.profile||{})}};COLS.forEach(c=>S[c]=d[c]||[]);return}
-    const d=LS.get('pf_data_v2',null);if(d){S={...S,...d,profile:{...DEFAULTS.profile,...(d.profile||{})}};if(!S.profile.photo)S.profile.photo=DEFAULTS.profile.photo}},
-  persist(){if(this.mode==='local'&&!LS.set('pf_data_v2',S))toast(t('t_quota'),'err')},
-  async saveProfile(p){if(this.mode==='api')await this.api('profile',{method:'PUT',json:p});S.profile={...S.profile,...p};this.persist()},
+    if(this.mode==='gh'){let d=null;
+      if(this.gh){try{const f=await this.ghGet('data.json');this.sha=f.sha;d=JSON.parse(b64dec(f.content))}catch(e){}}
+      if(!d){try{const r=await fetch('data.json?v='+Date.now(),{cache:'no-store'});if(r.ok)d=await r.json()}catch(e){}}
+      if(d)this.apply(d);return}
+    const d=LS.get('pf_data_v2',null);if(d)this.apply(d)},
+  async after(msg){if(this.mode==='gh')await this.commit(msg);else if(this.mode==='local'&&!LS.set('pf_data_v2',S))toast(t('t_quota'),'err')},
+  async saveProfile(p){if(this.mode==='api')await this.api('profile',{method:'PUT',json:p});S.profile={...S.profile,...p};await this.after('Update profile')},
   async save(col,item){const exists=!!item.id&&S[col].some(x=>x.id===item.id);
     if(this.mode==='api'){if(exists)await this.api(col+'/'+encodeURIComponent(item.id),{method:'PUT',json:item});else item.id=(await this.api(col,{method:'POST',json:item})).id}
     else if(!item.id)item.id=uid();
-    S[col]=exists?S[col].map(x=>x.id===item.id?item:x):[...S[col],item];this.persist()},
+    S[col]=exists?S[col].map(x=>x.id===item.id?item:x):[...S[col],item];
+    await this.after(`${exists?'Update':'Add'} ${col}: ${item.title||item.role||item.cat||item.id}`)},
   async del(col,id){const it=S[col].find(x=>x.id===id);if(this.mode==='api')await this.api(col+'/'+encodeURIComponent(id),{method:'DELETE'});else if(it){await dropFile(it.image);await dropFile(it.pdf)}
-    S[col]=S[col].filter(x=>x.id!==id);this.persist()},
+    S[col]=S[col].filter(x=>x.id!==id);await this.after(`Delete ${col}: ${it&&(it.title||it.role)||id}`)},
   async upload(file,kind){if(kind==='img')file=await shrink(file);
     if(this.mode==='api'){const fd=new FormData();fd.append('file',file);fd.append('kind',kind);return (await this.api('upload',{method:'POST',body:fd})).url}
+    if(this.mode==='gh'){const ext=kind==='pdf'?'pdf':({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'}[file.type]||'jpg');
+      const name=`uploads/${uid()}.${ext}`;await this.ghPut(name,b64enc(new Uint8Array(await file.arrayBuffer())),`Upload ${kind==='pdf'?'PDF':'image'}`);
+      URLS[name]=URL.createObjectURL(file);return name}
     const k='idb:'+uid();try{await IDB.put(k.slice(4),file);URLS[k]=URL.createObjectURL(file);return k}catch(e){toast(t('t_session'),'err');return URL.createObjectURL(file)}}};
-async function login(){const v=await form(t('login'),[{k:'token',label:'ADMIN_TOKEN',type:'password',req:true}]);if(!v)return;
+function choose(msg,yes){return new Promise(res=>{openModal(`<p class="text-[17px] m-0">${esc(msg)}</p><div class="flex justify-end gap-2 mt-6"><button class="btn" type="button" id="aNo">${t('cancel')}</button><button class="btn btn-pri" type="button" id="aYes">${esc(yes)}</button></div>`);
+  onCancel=()=>{closeModal();res(false)};$('#aNo').onclick=onCancel;$('#aYes').onclick=()=>{closeModal();res(true)}})}
+async function login(){
+  if(Store.mode==='gh'){
+    if(Store.gh){if(await choose(t('gh_signed'),t('logout'))){Store.gh='';Store.sha=null;LS.set('pf_gh_token','');toast(t('t_logout'))}return}
+    const v=await form(t('gh_login'),[{k:'token',label:'GitHub token',type:'password',req:true,hint:t('gh_hint')}]);if(!v)return;
+    try{const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`,{headers:{Authorization:'Bearer '+v.token,Accept:'application/vnd.github+json'},cache:'no-store'});
+      const j=await r.json();if(!r.ok||!(j.permissions&&j.permissions.push))throw 0;
+      Store.gh=v.token;LS.set('pf_gh_token',v.token);await Store.load();toast(t('t_login_ok'))}catch(e){toast(t('t_login_bad'),'err')}return}
+  const v=await form(t('login'),[{k:'token',label:'ADMIN_TOKEN',type:'password',req:true}]);if(!v)return;
   try{const r=await fetch('/api/login',{method:'POST',headers:{Authorization:'Bearer '+v.token}});if(!r.ok)throw 0;Store.token=v.token;LS.set('pf_token',v.token);toast(t('t_login_ok'))}catch(e){toast(t('t_login_bad'),'err')}}
+const savedMsg=()=>t(Store.mode==='gh'?'t_saved_gh':'t_saved');
 
 /* ---------- rendering ---------- */
 const NAV=[['about','👤','nav_about'],['education','🎓','nav_edu'],['skills','🛠️','nav_skills'],['experience','💼','nav_exp'],['projects','📁','nav_proj'],['certs','💻','nav_cert']];
@@ -352,8 +392,10 @@ function renderStatic(){root.lang=lang;document.querySelectorAll('[data-i]').for
   document.querySelectorAll('#langBtn [data-l]').forEach(s=>s.classList.toggle('on',s.dataset.l===lang));
   const links=NAV.map(([id,ic,k])=>`<a href="#${id}" data-nav="${id}"><span aria-hidden="true">${ic}</span>${esc(t(k))}</a>`).join('');
   $('#sideNav').innerHTML=links;$('#mobNav').innerHTML=links;
-  $('#modeChip').textContent=t(Store.mode==='api'?'mode_api':'mode_local');
-  $('#lockBtn').classList.toggle('hidden',Store.mode!=='api');
+  $('#modeChip').textContent=t(Store.mode==='api'?'mode_api':Store.mode==='gh'?(Store.gh?'mode_gh_edit':'mode_gh'):'mode_local');
+  $('#lockBtn').classList.toggle('hidden',Store.mode==='local');
+  $('#lockBtn').textContent=t(Store.mode==='gh'&&Store.gh?'admin_on':'admin');
+  document.body.classList.toggle('ro',!Store.canEdit());
   $('#themeBtn').textContent=root.classList.contains('dark')?'☀︎':'☾';}
 function renderProfile(){const p=S.profile,name=L(p,'name'),ns=`<span class="mute">${t('notset')}</span>`;
   $('#heroName').textContent=name;$('#sideName').textContent=name;$('#topName').textContent=name;$('#heroBio').textContent=L(p,'bio');
@@ -422,23 +464,25 @@ const find=(col,id)=>S[col].find(x=>x.id===id);
 async function withFile(item,key,file,kind){if(!file||!check(file,kind))return;const old=item[key];item[key]=await Store.upload(file,kind);if(kind==='pdf')item.pdf_name=file.name;await dropFile(old);toast(t(kind==='pdf'?'t_pdf_ok':'t_img_ok'))}
 const A={
   async photo(){const f=await pick('image/png,image/jpeg,image/webp');if(!check(f,'img'))return;const old=S.profile.photo;const u=await Store.upload(f,'img');await Store.saveProfile({photo:u});await dropFile(old);toast(t('t_img_ok'))},
-  async 'edit-profile'(){const v=await form(t('edit_profile').replace('✏️ ',''),PROF_F(),S.profile);if(!v)return;await Store.saveProfile(v);toast(t('t_saved'))},
-  async 'edit-skill'(id){const s=find('skills',id);const v=await form(t('edit_skill')+' · '+s.cat,[{k:'items',label:t('f_items'),type:'textarea',rows:3}],s);if(!v)return;await Store.save('skills',{...s,items:v.items,sample:0});toast(t('t_saved'))},
-  async 'add-exp'(){const v=await form(t('new_exp'),EXP_F(),{type:'work'});if(!v)return;await Store.save('experiences',{...v,sort:S.experiences.length,sample:0});toast(t('t_saved'))},
-  async 'edit-exp'(id){const e=find('experiences',id);const v=await form(t('edit_exp'),EXP_F(),e);if(!v)return;await Store.save('experiences',{...e,...v,sample:0});toast(t('t_saved'))},
+  async 'edit-profile'(){const v=await form(t('edit_profile').replace('✏️ ',''),PROF_F(),S.profile);if(!v)return;await Store.saveProfile(v);toast(savedMsg())},
+  async 'edit-skill'(id){const s=find('skills',id);const v=await form(t('edit_skill')+' · '+s.cat,[{k:'items',label:t('f_items'),type:'textarea',rows:3}],s);if(!v)return;await Store.save('skills',{...s,items:v.items,sample:0});toast(savedMsg())},
+  async 'add-exp'(){const v=await form(t('new_exp'),EXP_F(),{type:'work'});if(!v)return;await Store.save('experiences',{...v,sort:S.experiences.length,sample:0});toast(savedMsg())},
+  async 'edit-exp'(id){const e=find('experiences',id);const v=await form(t('edit_exp'),EXP_F(),e);if(!v)return;await Store.save('experiences',{...e,...v,sample:0});toast(savedMsg())},
   async 'del-exp'(id){if(await ask(t('confirm_del'))){await Store.del('experiences',id);toast(t('t_deleted'))}},
-  async 'add-proj'(){const v=await form(t('new_proj'),PROJ_F(),{category:filter==='all'?'Full-Stack':filter});if(!v)return;const it={title:v.title,category:v.category,descr:v.descr,tech:v.tech,link:v.link,image:'',sample:0};await withFile(it,'image',v.image,'img');await Store.save('projects',it);toast(t('t_saved'))},
-  async 'edit-proj'(id){const p=find('projects',id);const v=await form(t('edit_proj'),PROJ_F(),{...p,image:''});if(!v)return;const it={...p,title:v.title,category:v.category,descr:v.descr,tech:v.tech,link:v.link,sample:0};await withFile(it,'image',v.image,'img');await Store.save('projects',it);toast(t('t_saved'))},
+  async 'add-proj'(){const v=await form(t('new_proj'),PROJ_F(),{category:filter==='all'?'Full-Stack':filter});if(!v)return;const it={title:v.title,category:v.category,descr:v.descr,tech:v.tech,link:v.link,image:'',sample:0};await withFile(it,'image',v.image,'img');await Store.save('projects',it);toast(savedMsg())},
+  async 'edit-proj'(id){const p=find('projects',id);const v=await form(t('edit_proj'),PROJ_F(),{...p,image:''});if(!v)return;const it={...p,title:v.title,category:v.category,descr:v.descr,tech:v.tech,link:v.link,sample:0};await withFile(it,'image',v.image,'img');await Store.save('projects',it);toast(savedMsg())},
   async 'img-proj'(id){const f=await pick('image/png,image/jpeg,image/webp,image/gif');if(!f)return;const it={...find('projects',id)};await withFile(it,'image',f,'img');await Store.save('projects',it)},
   async 'del-proj'(id){if(await ask(t('confirm_del'))){await Store.del('projects',id);toast(t('t_deleted'))}},
-  async 'add-cert'(){const v=await form(t('new_cert'),CERT_F());if(!v)return;const it={title:v.title,issuer:v.issuer,issued:v.issued,pdf:'',pdf_name:''};await withFile(it,'pdf',v.pdf,'pdf');await Store.save('certificates',it);toast(t('t_saved'))},
-  async 'edit-cert'(id){const c=find('certificates',id);const v=await form(t('edit_cert'),CERT_F(),{...c,pdf:''});if(!v)return;const it={...c,title:v.title,issuer:v.issuer,issued:v.issued};await withFile(it,'pdf',v.pdf,'pdf');await Store.save('certificates',it);toast(t('t_saved'))},
+  async 'add-cert'(){const v=await form(t('new_cert'),CERT_F());if(!v)return;const it={title:v.title,issuer:v.issuer,issued:v.issued,pdf:'',pdf_name:''};await withFile(it,'pdf',v.pdf,'pdf');await Store.save('certificates',it);toast(savedMsg())},
+  async 'edit-cert'(id){const c=find('certificates',id);const v=await form(t('edit_cert'),CERT_F(),{...c,pdf:''});if(!v)return;const it={...c,title:v.title,issuer:v.issuer,issued:v.issued};await withFile(it,'pdf',v.pdf,'pdf');await Store.save('certificates',it);toast(savedMsg())},
   async 'pdf-cert'(id){const f=await pick('application/pdf');if(!f)return;const it={...find('certificates',id)};await withFile(it,'pdf',f,'pdf');await Store.save('certificates',it)},
   async 'del-cert'(id){if(await ask(t('confirm_del'))){await Store.del('certificates',id);toast(t('t_deleted'))}},
   async filter(id){filter=id},
   async login(){await login()}};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const fn=A[b.dataset.act];if(!fn)return;e.preventDefault();
-  try{await fn(b.dataset.id);await render()}catch(err){if(err.message!=='auth')toast(t('t_err')+': '+err.message,'err')}});
+  let ind=null;if(Store.mode==='gh'&&!['filter','login'].includes(b.dataset.act)){ind=setTimeout(()=>{const d=document.createElement('div');d.id='savingBox';d.className='toast saving';d.textContent='⏳ '+t('saving');document.body.appendChild(d)},400)}
+  try{await fn(b.dataset.id);await render()}catch(err){if(err.message!=='auth')toast(t('t_err')+': '+err.message,'err')}
+  finally{clearTimeout(ind);const sb=$('#savingBox');sb&&sb.remove()}});
 $('#langBtn').onclick=()=>{lang=lang==='th'?'en':'th';LS.set('pf_lang',lang);render()};
 $('#themeBtn').onclick=()=>{const d=!root.classList.contains('dark');root.classList.toggle('dark',d);root.dataset.theme=d?'dark':'light';LS.set('pf_theme_v2',root.dataset.theme);renderStatic();spy()};
 
