@@ -241,7 +241,7 @@ const DEFAULTS={
 profile:{name_th:'นายกฤตพรรธ จิตตรีงาม',name_en:'Mr. Kittapat Chittringarm',
 bio_th:'นักศึกษาชั้นปีที่ 2 สาขาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT) มหาวิทยาลัยศรีปทุม และประธานชมรมวิทยุสมัครเล่น มีประสบการณ์ด้านการพัฒนาระบบสารสนเทศ การบริหารองค์กรนักศึกษา และการสนับสนุนการสื่อสารในภารกิจฉุกเฉินร่วมกับหน่วยงานภาครัฐ',
 bio_en:'Second-year ICT student at Sripatum University and President of the SPU Amateur Radio & Digital Communications Club, with hands-on experience in IT development, student leadership and emergency communications support alongside government agencies.',
-gpax:'3.86',email:'kittapat.chi@spumail.net',phone:'',photo:'',degree_th:'ปริญญาตรี',degree_en:"Bachelor's degree",
+gpax:'3.86',email:'kittapat.chi@spumail.net',phone:'',photo:'profile.jpg',degree_th:'ปริญญาตรี',degree_en:"Bachelor's degree",
 faculty_th:'คณะเทคโนโลยีสารสนเทศ',faculty_en:'Faculty of Information Technology',level:'2',
 major_th:'เทคโนโลยีสารสนเทศและการสื่อสาร (ICT)',major_en:'Information and Communication Technology (ICT)',uni_th:'มหาวิทยาลัยศรีปทุม',uni_en:'Sripatum University',years:'',
 hs_th:'โรงเรียนดอนเมืองทหารอากาศบำรุง',hs_en:'Don Mueang Air Force Bumrung School'},
@@ -324,7 +324,7 @@ const Store={mode:'local',token:LS.get('pf_token',''),
     const r=await fetch('/api/'+path,{method:opt.method||'GET',headers:h,body});if(r.status===401){login();throw new Error('auth')}
     if(!r.ok){let m=r.status;try{m=(await r.json()).error||m}catch(e){}throw new Error(m)}return r.json()},
   async load(){if(this.mode==='api'){const d=await this.api('all');S={profile:{...DEFAULTS.profile,...(d.profile||{})}};COLS.forEach(c=>S[c]=d[c]||[]);return}
-    const d=LS.get('pf_data_v2',null);if(d){S={...S,...d,profile:{...DEFAULTS.profile,...(d.profile||{})}}}},
+    const d=LS.get('pf_data_v2',null);if(d){S={...S,...d,profile:{...DEFAULTS.profile,...(d.profile||{})}};if(!S.profile.photo)S.profile.photo=DEFAULTS.profile.photo}},
   persist(){if(this.mode==='local'&&!LS.set('pf_data_v2',S))toast(t('t_quota'),'err')},
   async saveProfile(p){if(this.mode==='api')await this.api('profile',{method:'PUT',json:p});S.profile={...S.profile,...p};this.persist()},
   async save(col,item){const exists=!!item.id&&S[col].some(x=>x.id===item.id);
